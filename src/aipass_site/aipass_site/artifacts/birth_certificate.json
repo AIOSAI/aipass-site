@@ -3,7 +3,7 @@
   "name": "AIPASS_SITE Birth Certificate",
   "type": "birth_certificate",
   "creator": "SYSTEM",
-  "owner": "AIPASS_SITE",
+  "owner": "aipass_site",
   "rarity": "unique",
   "description": "Official birth certificate for AIPASS_SITE. Citizen #1, project_agent class. Purpose: Resident agent of the aipass-site project.",
   "metadata": {
