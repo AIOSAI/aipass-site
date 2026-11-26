@@ -1,5 +1,13 @@
+# =================== AIPass ====================
+# Name: aipass_site.py
+# Description: Entry point CLI for drone @aipass_site — resident agent of the aipass-site project
+# Version: 1.1.0
+# Created: 2026-07-20
+# Modified: 2026-11-25
+# =============================================
+
 """
-AIPASS_SITE — Project Agent
+aipass_site — Project Agent
 
 Auto-discovery architecture:
 - Scans modules/ directory for .py files with handle_command()
@@ -18,8 +26,10 @@ if PROJECT_ROOT not in sys.path:
 
 os.environ.setdefault("AIPASS_BRANCH_NAME", "aipass_site")
 
-from aipass.cli.apps.modules import console  # noqa: E402
-from aipass.prax import logger  # noqa: E402
+from aipass.cli import console
+from aipass.prax import logger
+
+__version__ = "1.1.0"
 
 MODULES_DIR = Path(__file__).parent / "modules"
 
@@ -51,7 +61,7 @@ def discover_modules() -> List[Any]:
             if hasattr(module, "handle_command"):
                 modules.append(module)
         except Exception as e:
-            logger.error("[AIPASS_SITE] Failed to load module %s: %s", module_name, e)
+            logger.error("[aipass_site] Failed to load module %s: %s", module_name, e)
     return modules
 
 
@@ -62,14 +72,14 @@ def route_command(command: str, args: List[str], modules: List[Any]) -> bool:
             if module.handle_command(command, args):
                 return True
         except Exception as e:
-            logger.error("[AIPASS_SITE] Module %s error: %s", module.__name__, e)
+            logger.error("[aipass_site] Module %s error: %s", module.__name__, e)
     return False
 
 
 def print_introspection() -> None:
     """Bare invocation — title, purpose, module list, help pointer."""
     console.print()
-    console.print("[bold cyan]AIPASS_SITE — Project Agent[/bold cyan]")
+    console.print("[bold cyan]aipass_site — Project Agent[/bold cyan]")
     console.print("[dim]Resident agent of the aipass-site project.[/dim]")
     console.print()
     modules = discover_modules()
@@ -87,7 +97,7 @@ def print_introspection() -> None:
 def print_help() -> None:
     """Full help — usage, commands, examples."""
     console.print()
-    console.print("[bold cyan]AIPASS_SITE — Project Agent[/bold cyan]")
+    console.print("[bold cyan]aipass_site — Project Agent[/bold cyan]")
     console.print()
     console.print("[dim]Resident agent of the aipass-site project.[/dim]")
     console.print()
@@ -101,6 +111,10 @@ def print_help() -> None:
         cmd = getattr(m, "COMMAND", m.__name__.split(".")[-1])
         desc = (m.__doc__ or "").strip().split("\n")[0]
         console.print(f"  [green]{cmd:10}[/green] [dim]{desc}[/dim]")
+    console.print()
+    console.print("[yellow]Flags:[/yellow]")
+    console.print("  [cyan]--help, -h[/cyan]      Show this help")
+    console.print("  [cyan]--version, -V[/cyan]   Show version")
     console.print()
     console.print("[yellow]Examples:[/yellow]")
     console.print()
@@ -124,8 +138,12 @@ def main():
         print_help()
         return 0
 
+    if args[0] in ("--version", "-V"):
+        console.print(f"aipass_site v{__version__}", highlight=False)
+        return 0
+
     if args[0] == "hello":
-        console.print("[cyan]AIPASS_SITE[/cyan] here. Project agent, alive and ready.")
+        console.print("[cyan]aipass_site[/cyan] here. Project agent, alive and ready.")
         return 0
 
     command = args[0]
@@ -154,10 +172,10 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except KeyboardInterrupt:
-        logger.warning("AIPASS_SITE interrupted by user (KeyboardInterrupt)")
+        logger.warning("aipass_site interrupted by user (KeyboardInterrupt)")
         console.print("\n\nOperation cancelled by user")
         sys.exit(0)
     except Exception as e:
-        logger.error("AIPASS_SITE entry point error: %s", e, exc_info=True)
+        logger.error("aipass_site entry point error: %s", e, exc_info=True)
         console.print(f"\nError: {e}")
         sys.exit(1)
