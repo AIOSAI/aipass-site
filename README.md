@@ -1,7 +1,7 @@
 # aipass-site
 
 **The AIPass website**: the static site at <https://aipass.ai> for
-[AIPass](https://github.com/AIOSAI/AIPass). It says what AIPass does for a
+[AIPass](https://github.com/AIOSAI/aipass-playground). It says what AIPass does for a
 developer, how to install it, what BAUD is, and where the docs live.
 
 Plain HTML and CSS. **No build step, no framework, no JavaScript, nothing to
