@@ -1,13 +1,20 @@
 {
-  "aipass_version": "2.8.28",
-  "stamped_at": "2026-10-27T04:37:25.817972+00:00",
+  "aipass_version": "0.1.0",
+  "stamped_at": "2026-12-02T16:47:31.892509+00:00",
+  "agents_md_managed": true,
   "files": {
     ".agents/skills/prep/SKILL.md": "387c4a9f35e5b6202efd551d7655fab08e9313c6db604f1559d387aadd5591d7",
-    ".aipass/hooks.json": "16401383f1393c5db625cbc6a50e9720cafcff808f672da8931703dd497fc520",
-    ".claude/commands/codex.md": "b5154f128b622546225b69e0c6aae66ed160954061e9461e9b9f8bac855e9c61",
+    ".aipass/hooks.json": "991e638e19247c053dfeb748a93e4d4a9b3532567db6b962ba34cd2dc8d2e4a4",
+    ".claude/commands/codex.md": "7ade6020703d478f7d2b9c23e9824207c1acc9ed6d6e50a73913879d1b8d2a85",
+    ".claude/commands/opencode.md": "f34178a704e236234f661b57dffbb92a7ed494f0874ce426033f0b9cfc2bf7f6",
     ".claude/settings.json": "176b5b9dc3b5a351ac4918957b96d1d3a5e225f3bd6743d4e7d15c4ff666dbb9",
     ".claude/settings.local.json": "d9d232266a8e8dd037fc44eae700c72fe9f1d918387385856f6bd4d2fc5cb9ac",
-    ".codex/skills/claude/SKILL.md": "98a5005dd99319916915a51f36f821005c371f000fad06ed2c76bd39d64988cc",
-    "AGENTS.md": "d8fba8badcd87cef2521489b2091c74abd81b0841685ea72cb98ed24c283233e"
+    ".codex/skills/claude/SKILL.md": "b2b4cb41851a5a5d5c7958bb961cd0b9b8e35b0bf819dff5d6071f7e8429ab54",
+    ".codex/skills/opencode/SKILL.md": "1214fca381da722d58df2b039b62c9ae949a3a622da5001ef39a31b801095584",
+    ".opencode/commands/claude.md": "f7dc786fc3b1276ae5d144171b0aaf377781f939b0fa49eb9d2ba05340ff82b2",
+    ".opencode/commands/codex.md": "8f9a96ab14d6d3ba8c85d73622c56bdae5e1f25292d02ca70cef7fd3cc8a67be",
+    ".opencode/commands/compass.md": "be308b8536f661f6d683a217c1c1aabab8b3d7c7be25ea2dc78abd33c31cec84",
+    ".opencode/commands/memo.md": "42eff6a727b5d3053d9df6ac873612f5516a2cea9ade4cdec1628246545658a6",
+    ".opencode/commands/prep.md": "0850b8c6943512cf5fa40a2f9849b299fd0a61aee69da71c62d305a6005e5b51"
   }
 }
