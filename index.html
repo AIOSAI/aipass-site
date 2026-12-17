@@ -26,11 +26,13 @@
   <link rel="icon" href="images/favicon/icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png" />
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/index.css?v=20261021b" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" />
+  <link rel="stylesheet" href="css/index.css?v=20261217a" />
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="soon"><div class="wrap"><p><b>Coming soon.</b> We are building toward what this site describes. Some installs here do not work yet.</p></div></div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html"><img src="images/aipass-wordmark.svg" width="155" height="24" alt="AIPass home" /></a>
@@ -44,14 +46,39 @@
   </header>
 
   <main id="main">
-    <section class="page-head">
+    <section class="open">
       <div class="wrap">
-        <h1>Many agents on one machine, each in its own lane.</h1>
-        <p class="lede">AIPass is being rebuilt as a set of small Python packages. It is under active development and not ready for use.</p>
-        <div class="actions">
-          <a class="button" href="#packages">See the packages</a>
-          <a href="baud.html">Use the version that runs today</a>
+        <div>
+          <h1>Many agents on one machine, each in its own lane.</h1>
+          <p class="lede">AIPass gives every agent an identity, a memory and a mailbox, and keeps each one to the folders it was given.</p>
+          <div class="try">
+            <code id="cmd"><span class="prompt">$ </span>pipx install aipass</code>
+            <button type="button" id="copy">Copy</button>
+          </div>
+          <div class="actions">
+            <a class="button" href="#packages">See the packages</a>
+            <a href="baud.html">Use the version that runs today</a>
+          </div>
+          <p class="by">Built by one person and eighteen agents, on the version before this one.</p>
         </div>
+        <figure class="lanes">
+          <ol>
+            <li>
+              <div class="who"><b>orchestrator</b><span class="where">sees every project</span></div>
+              <p>“Count the test files in canary-test.”</p>
+            </li>
+            <li>
+              <div class="who"><b>manager</b><span class="where">~/projects/canary-test</span></div>
+              <p>“Builder, count the lines of test_sum_args.py. I'll count the files.”</p>
+            </li>
+            <li>
+              <div class="who"><b>builder</b><span class="where">~/projects/canary-test/builder</span></div>
+              <p>“25 lines.”</p>
+              <p class="back">One report goes back up: 25 lines, 11 test files.</p>
+            </li>
+          </ol>
+          <figcaption>A real run from our test project. Work goes down as mail and comes back as one report.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -101,7 +128,7 @@
           <h2 id="packages">The packages</h2>
           <p class="note">Each is on PyPI as an early release. The source is not public yet.</p>
         </div>
-        <ul class="links">
+        <ul class="pkgs">
           <li><a href="https://pypi.org/project/aipass-core/">aipass-core</a> <span>the floor: every other package needs this one and nothing else of ours</span></li>
           <li><a href="https://pypi.org/project/aipass-agent/">aipass-agent</a> <span>makes an agent and keeps its identity</span></li>
           <li><a href="https://pypi.org/project/aipass-api/">aipass-api</a> <span>runs one turn of an agent on a model reached through its API</span></li>
@@ -118,7 +145,7 @@
           <li><a href="https://pypi.org/project/aipass-events/">aipass-events</a> <span>each error counted, a failure seen twice told to the agent in charge</span></li>
           <li><a href="https://pypi.org/project/aipass-logging/">aipass-logging</a> <span>the logger every piece imports, and the command that shows a log's last lines</span></li>
           <li><a href="https://pypi.org/project/aipass-standards/">aipass-standards</a> <span>checks a package for its shape, file sizes and declared connections</span></li>
-          <li>aipass <span>the front door: one install, one command. Not published yet</span></li>
+          <li><b>aipass</b> <span>the front door: one install, one command</span></li>
         </ul>
       </div>
     </section>
@@ -166,6 +193,15 @@
       </ul>
     </div>
   </footer>
+  <script>
+    document.getElementById("copy").addEventListener("click", function () {
+      var button = this;
+      navigator.clipboard.writeText("pipx install aipass").then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = "Copy"; }, 1500);
+      }, function () {});
+    });
+  </script>
 </body>
 
 </html>

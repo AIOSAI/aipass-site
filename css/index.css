@@ -16,17 +16,23 @@
 
 /* The theme: the only place colors, faces and sizes are set. */
 :root {
-  --paper: #e9ede8;
-  --ink: #16201b;
-  --ink-soft: #47554d;
-  --rule: #c3cbc4;
+  --paper: #f3f6fb;
+  --surface: #ffffff;
+  --ink: #14213d;
+  --ink-soft: #4a5673;
+  --rule: #d5dcea;
+  --sun: #f5b82e;
+  --lane-1: #1f4fd8;
+  --lane-2: #0f9d8a;
+  --lane-3: #e4572e;
   --screen: #0c110e;
   --screen-text: #dfe7e1;
   --screen-soft: #a3b1a8;
   --screen-edge: #2c3631;
-  --signal: #1c6b42;
+  --signal: #1f4fd8;
   --phosphor: #5bd68e;
 
+  --font-display: "Bricolage Grotesque", "Inter Variable", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Inter Variable", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
@@ -96,7 +102,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-weight: 650;
   text-wrap: balance;
 }
 
@@ -315,15 +322,16 @@ pre .prompt {
 .button {
   display: inline-block;
   padding: 0.8rem 1.4rem;
-  border-radius: 6px;
-  background: var(--ink);
-  color: var(--paper);
-  font-weight: 600;
+  border-radius: 12px;
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 650;
   text-decoration: none;
 }
 
 .button:hover {
-  background: var(--signal);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .screen .button {
@@ -604,6 +612,238 @@ pre .prompt {
 .links span {
   display: block;
   color: var(--ink-soft);
+}
+
+/* Coming soon: one line across the top of every page that shows an install */
+
+.soon {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--size-s);
+}
+
+.soon .wrap {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.soon p {
+  max-width: none;
+}
+
+.soon b {
+  color: var(--sun);
+}
+
+/* Home: a centered opening, the lanes under it */
+
+.open .wrap {
+  display: grid;
+  justify-items: center;
+  gap: 2.75rem;
+  padding-top: clamp(2.5rem, 7vw, 5rem);
+  padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  text-align: center;
+}
+
+.open h1 {
+  font-size: var(--size-hero);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  max-width: 14ch;
+  margin-inline: auto;
+}
+
+.open .lede {
+  margin: 1.4rem auto 0;
+  font-size: var(--size-l);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 40ch;
+  text-wrap: balance;
+}
+
+.open .actions {
+  justify-content: center;
+}
+
+.open .by {
+  margin: 1.5rem auto 0;
+  font-size: var(--size-s);
+  color: var(--ink-soft);
+}
+
+.try {
+  display: flex;
+  max-width: 24rem;
+  margin: 1.75rem auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: left;
+}
+
+.try code {
+  flex: 1;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-size: 0.95rem;
+}
+
+.try .prompt {
+  color: #8e9bbb;
+  user-select: none;
+}
+
+.try button {
+  padding: 0 1rem;
+  border: 0;
+  border-left: 1px solid #3a4666;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--size-s);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.try button:hover {
+  color: var(--sun);
+}
+
+/* The lanes: three agents, each in the folder it was given, one task down and one report back */
+
+.lanes {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: 0 18px 40px -24px rgb(20 33 61 / 40%);
+  text-align: left;
+}
+
+.lanes ol {
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.lanes li {
+  padding: 1rem 1.25rem;
+  border-left: 8px solid var(--lane);
+}
+
+.lanes li + li {
+  border-top: 1px solid var(--rule);
+}
+
+.lanes li:nth-child(1) {
+  --lane: var(--lane-1);
+}
+
+.lanes li:nth-child(2) {
+  --lane: var(--lane-2);
+}
+
+.lanes li:nth-child(3) {
+  --lane: var(--lane-3);
+}
+
+.lanes .who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+}
+
+.lanes b {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+}
+
+.lanes .where {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.lanes p {
+  max-width: none;
+  margin-top: 0.45rem;
+  animation: say 500ms ease backwards;
+}
+
+.lanes li:nth-child(1) p {
+  animation-delay: 300ms;
+}
+
+.lanes li:nth-child(2) p {
+  animation-delay: 1100ms;
+}
+
+.lanes li:nth-child(3) p {
+  animation-delay: 1900ms;
+}
+
+.lanes li:nth-child(3) .back {
+  animation-delay: 2700ms;
+  color: var(--ink-soft);
+  font-size: var(--size-s);
+}
+
+.lanes figcaption {
+  padding: 0.8rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: var(--size-s);
+}
+
+@keyframes say {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* The packages: a card each */
+
+.pkgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 0.75rem;
+  max-width: none;
+  padding: 0;
+  list-style: none;
+}
+
+.pkgs li {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.pkgs a,
+.pkgs b {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.pkgs span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
 }
 
 @media (max-width: 52rem) {
