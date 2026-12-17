@@ -16,20 +16,20 @@
 
 /* The theme: the only place colors, faces and sizes are set. */
 :root {
-  --paper: #f3f6fb;
+  --paper: #fbf7ef;
   --surface: #ffffff;
-  --ink: #14213d;
-  --ink-soft: #4a5673;
-  --rule: #d5dcea;
-  --sun: #f5b82e;
-  --lane-1: #1f4fd8;
-  --lane-2: #0f9d8a;
-  --lane-3: #e4572e;
+  --ink: #23202b;
+  --ink-soft: #5f5a6b;
+  --rule: #e2dacb;
+  --sun: #ffc83d;
+  --lane-1: #1f8fe6;
+  --lane-2: #17a86b;
+  --lane-3: #f0502c;
   --screen: #0c110e;
   --screen-text: #dfe7e1;
   --screen-soft: #a3b1a8;
   --screen-edge: #2c3631;
-  --signal: #1f4fd8;
+  --signal: #1b63c4;
   --phosphor: #5bd68e;
 
   --font-display: "Bricolage Grotesque", "Inter Variable", "Helvetica Neue", Arial, sans-serif;
@@ -639,37 +639,37 @@ pre .prompt {
 
 .open .wrap {
   display: grid;
-  justify-items: center;
-  gap: 2.75rem;
-  padding-top: clamp(2.5rem, 7vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  align-items: center;
+  gap: 3rem;
+  padding-top: clamp(2rem, 6vw, 4.5rem);
   padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
-  text-align: center;
 }
 
 .open h1 {
-  font-size: var(--size-hero);
+  font-size: clamp(2.6rem, 6.2vw, 4.6rem);
   line-height: 0.98;
   letter-spacing: -0.03em;
-  font-weight: 700;
-  max-width: 14ch;
-  margin-inline: auto;
+  font-weight: 750;
+  max-width: 11ch;
 }
 
 .open .lede {
-  margin: 1.4rem auto 0;
+  margin-top: 1.4rem;
   font-size: var(--size-l);
   line-height: 1.45;
   color: var(--ink-soft);
-  max-width: 40ch;
-  text-wrap: balance;
+  max-width: 34ch;
 }
 
-.open .actions {
-  justify-content: center;
+.open .button {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 4px 0 var(--ink);
 }
 
 .open .by {
-  margin: 1.5rem auto 0;
+  margin-top: 1.5rem;
   font-size: var(--size-s);
   color: var(--ink-soft);
 }
@@ -677,7 +677,7 @@ pre .prompt {
 .try {
   display: flex;
   max-width: 24rem;
-  margin: 1.75rem auto 0;
+  margin-top: 1.75rem;
   overflow: hidden;
   border-radius: 12px;
   background: var(--ink);
@@ -718,29 +718,34 @@ pre .prompt {
 /* The lanes: three agents, each in the folder it was given, one task down and one report back */
 
 .lanes {
-  width: 100%;
-  max-width: 44rem;
+  min-width: 0;
   margin: 0;
-  overflow: hidden;
-  border-radius: 20px;
-  background: var(--surface);
-  box-shadow: 0 18px 40px -24px rgb(20 33 61 / 40%);
-  text-align: left;
 }
 
 .lanes ol {
+  display: grid;
+  gap: 0.75rem;
   max-width: none;
   padding: 0;
   list-style: none;
 }
 
 .lanes li {
-  padding: 1rem 1.25rem;
-  border-left: 8px solid var(--lane);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem 0.8rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--lane) 15%, var(--surface));
 }
 
-.lanes li + li {
-  border-top: 1px solid var(--rule);
+/* The agent: a turning sphere of points in its lane's colour, drawn by the page's script */
+.orb {
+  width: 4.25rem;
+  height: 4.25rem;
+  color: var(--lane);
 }
 
 .lanes li:nth-child(1) {
@@ -777,7 +782,11 @@ pre .prompt {
 
 .lanes p {
   max-width: none;
-  margin-top: 0.45rem;
+  margin-top: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 0.96rem;
   animation: say 500ms ease backwards;
 }
 
@@ -795,13 +804,14 @@ pre .prompt {
 
 .lanes li:nth-child(3) .back {
   animation-delay: 2700ms;
+  padding: 0 0.2rem;
+  background: none;
   color: var(--ink-soft);
   font-size: var(--size-s);
 }
 
 .lanes figcaption {
-  padding: 0.8rem 1.25rem;
-  border-top: 1px solid var(--rule);
+  padding: 0.8rem 0.2rem 0;
   color: var(--ink-soft);
   font-size: var(--size-s);
 }
@@ -847,6 +857,11 @@ pre .prompt {
 }
 
 @media (max-width: 52rem) {
+  .open .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.25rem;
+  }
+
   .hero .wrap {
     grid-template-columns: 1fr;
     gap: 0;
