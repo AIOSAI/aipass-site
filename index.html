@@ -189,9 +189,11 @@
     // The agents: each a turning sphere of points that swells while it is the one speaking.
     (function () {
       var orbs = [].map.call(document.querySelectorAll(".orb"), function (c, i) {
-        return { g: c.getContext("2d"), s: c.width, c: getComputedStyle(c).color, i: i, e: 0.3, a: i * 2 };
+        return { el: c, g: c.getContext("2d"), s: c.width, c: getComputedStyle(c).color, i: i, e: 0.3, a: i * 2, x: 0, y: 0 };
       });
       if (!orbs.length) return;
+      var mouse = null;
+      addEventListener("mousemove", function (ev) { mouse = [ev.clientX, ev.clientY]; });
       var N = 260, pts = [], last = 0;
       for (var n = 0; n < N; n++) {
         var y = 1 - (n / (N - 1)) * 2, r = Math.sqrt(1 - y * y), ph = n * 2.399963;
@@ -233,14 +235,29 @@
             g.stroke();
           });
           g.setLineDash([]);
-          var hr = R * (0.42 + 0.16 * o.e + 0.04 * Math.sin(t * 5 + o.i));
+          var hr = R * (0.68 + 0.12 * o.e + 0.03 * Math.sin(t * 2 + o.i));
           var heart = g.createRadialGradient(h, h, 0, h, h, hr);
-          heart.addColorStop(0, "rgba(255, 255, 255, 0.95)");
-          heart.addColorStop(0.45, tint(o.c, 0.55));
+          heart.addColorStop(0, "rgba(255, 255, 255, 1)");
+          heart.addColorStop(0.55, "rgba(255, 255, 255, 0.9)");
+          heart.addColorStop(0.8, tint(o.c, 0.45));
           heart.addColorStop(1, tint(o.c, 0));
           g.globalAlpha = 1;
           g.fillStyle = heart;
           g.fillRect(0, 0, s, s);
+          // the heart has eyes: they follow the pointer, or with none the agent that is speaking, and blink now and then
+          var box = o.el.getBoundingClientRect(), bx = box.left + box.width / 2, by = box.top + box.height / 2, tx = 0, ty = 0;
+          if (mouse) { tx = mouse[0] - bx; ty = mouse[1] - by; }
+          else if (o.i !== turn) { ty = o.i < turn ? 1 : -1; }
+          var len = Math.sqrt(tx * tx + ty * ty) || 1, reach = Math.min(1, len / 80);
+          o.x += (tx / len * reach - o.x) * 0.12;
+          o.y += (ty / len * reach - o.y) * 0.12;
+          var lid = (ms + o.i * 1300) % 4700 < 140 ? 0.15 : 1, ex = h + o.x * hr * 0.3, ey = h + o.y * hr * 0.28;
+          g.fillStyle = "#23202b";
+          [-1, 1].forEach(function (side) {
+            g.beginPath();
+            g.ellipse(ex + side * hr * 0.24, ey, hr * 0.1, hr * 0.15 * lid, 0, 0, 6.3);
+            g.fill();
+          });
         });
         if (!still) requestAnimationFrame(draw);
       }
