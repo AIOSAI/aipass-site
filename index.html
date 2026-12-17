@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png" />
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&display=swap" />
-  <link rel="stylesheet" href="css/index.css?v=20261217e" />
+  <link rel="stylesheet" href="css/index.css?v=20261217f" />
 </head>
 
 <body>
@@ -91,23 +91,75 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="how">
+    <section class="feat" id="how" aria-labelledby="f-who">
       <div class="wrap">
-        <h2 id="how">How it works</h2>
-        <ul class="uses">
-          <li>
-            <h3>Every agent is somebody.</h3>
-            <p>An agent has a name, a memory and a mailbox. It opens a session knowing what was decided and what is half done.</p>
-          </li>
-          <li>
-            <h3>Agents hand each other work.</h3>
-            <p>One sends a task as mail, the other does it and reports, and the first is woken with the result. Whole builds run that way.</p>
-          </li>
-          <li>
-            <h3>Each one stays in its lane.</h3>
-            <p>An agent's shell can reach the folders it was given and no others. The operating system keeps that wall, not a rule the agent is asked to follow.</p>
-          </li>
-        </ul>
+        <div>
+          <p class="kicker">Identity</p>
+          <h2 id="f-who">Every agent is somebody.</h2>
+          <p>An agent has a name, a memory and a mailbox. It opens a session knowing what was decided and what is half done.</p>
+        </div>
+        <figure class="graph">
+          <svg viewBox="0 0 360 200" role="img" aria-label="An agent named scout, joined to its identity, its memory and its mailbox">
+            <path class="edge e1" d="M96 100 C160 100 160 47 226 47" />
+            <path class="edge e1" d="M96 100 H226" />
+            <path class="edge e1" d="M96 100 C160 100 160 153 226 153" />
+            <circle class="core c1" cx="70" cy="100" r="27" />
+            <circle class="eye" cx="62" cy="98" r="3.4" /><circle class="eye" cx="78" cy="98" r="3.4" />
+            <text class="cap" x="70" y="150">scout</text>
+            <g transform="translate(226 30)"><rect class="node" width="124" height="34" rx="9" /><text x="62" y="22">identity</text></g>
+            <g transform="translate(226 83)"><rect class="node" width="124" height="34" rx="9" /><text x="62" y="22">memory</text></g>
+            <g transform="translate(226 136)"><rect class="node" width="124" height="34" rx="9" /><text x="62" y="22">mailbox</text></g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feat flip" aria-labelledby="f-mail">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Mail</p>
+          <h2 id="f-mail">Agents hand each other work.</h2>
+          <p>One sends a task as mail, the other does it and reports, and the first is woken with the result. Whole builds run that way.</p>
+        </div>
+        <figure class="graph">
+          <svg viewBox="0 0 360 200" role="img" aria-label="A task goes from the orchestrator to the manager to the builder as mail, and one report comes back">
+            <path class="edge e1" d="M65 64 V100 H125" />
+            <path class="edge e2" d="M180 117 V153 H240" />
+            <path class="edge back" d="M295 136 V47 H124" />
+            <text class="cap" x="52" y="92" text-anchor="end">task</text>
+            <text class="cap" x="168" y="145" text-anchor="end">task</text>
+            <text class="cap sun" x="212" y="38">one report</text>
+            <g transform="translate(10 30)"><rect class="node n1" width="110" height="34" rx="9" /><text x="55" y="22">orchestrator</text></g>
+            <g transform="translate(125 83)"><rect class="node n2" width="110" height="34" rx="9" /><text x="55" y="22">manager</text></g>
+            <g transform="translate(240 136)"><rect class="node n3" width="110" height="34" rx="9" /><text x="55" y="22">builder</text></g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feat" aria-labelledby="f-lane">
+      <div class="wrap">
+        <div>
+          <p class="kicker">The wall</p>
+          <h2 id="f-lane">Each one stays in its lane.</h2>
+          <p>An agent's shell can reach the folders it was given and no others. The operating system keeps that wall, not a rule the agent is asked to follow.</p>
+        </div>
+        <figure class="graph">
+          <svg viewBox="0 0 360 200" role="img" aria-label="Three agents, each inside its own folder; one that reaches for its neighbour's folder is stopped at the wall">
+            <rect class="lane n1" x="10" y="16" width="106" height="150" rx="12" />
+            <rect class="lane n2" x="127" y="16" width="106" height="150" rx="12" />
+            <rect class="lane n3" x="244" y="16" width="106" height="150" rx="12" />
+            <text x="63" y="38">~/site</text>
+            <text x="180" y="38">~/canary-test</text>
+            <text x="297" y="38">~/docs</text>
+            <circle class="core c1" cx="63" cy="100" r="20" />
+            <circle class="core c2" cx="180" cy="100" r="20" />
+            <circle class="core c3" cx="297" cy="100" r="20" />
+            <path class="edge e2" d="M204 100 H240" />
+            <path class="stop" d="M244 84 V116" />
+            <text class="cap" x="180" y="188">kept by the operating system</text>
+          </svg>
+        </figure>
       </div>
     </section>
 
