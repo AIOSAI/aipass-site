@@ -743,8 +743,9 @@ pre .prompt {
 
 /* The agent: a turning sphere of points in its lane's colour, drawn by the page's script */
 .orb {
-  width: 4.25rem;
-  height: 4.25rem;
+  width: 6.5rem;
+  height: 6.5rem;
+  margin: -0.5rem -0.3rem -0.5rem -0.6rem;
   color: var(--lane);
 }
 
