@@ -4,20 +4,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AIPass: every project picks up where you left it</title>
-  <meta name="description" content="AIPass gives each of your projects an agent that remembers. Switch projects in seconds, hand work over, and reach your machine from your phone. Open source, runs on your own machine." />
+  <title>AIPass: many agents on one machine, each in its own lane</title>
+  <meta name="description" content="AIPass is being rebuilt as a set of small Python packages for running several AI agents on one machine. Under active development. The first version, AIPass Playground, is open source and in daily use." />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AIPass" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AIPass: every project picks up where you left it" />
-  <meta property="og:description" content="Each of your projects gets an agent that remembers. Switch in seconds, nothing to re-explain. Open source, on your own machine." />
+  <meta property="og:title" content="AIPass: many agents on one machine, each in its own lane" />
+  <meta property="og:description" content="AIPass is being rebuilt as small Python packages for running several AI agents on one machine. Under active development." />
   <meta property="og:url" content="https://aipass.ai/" />
   <meta property="og:image" content="https://aipass.ai/images/aipass-banner.png" />
   <meta property="og:image:alt" content="The AIPass wordmark" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AIPass: every project picks up where you left it" />
-  <meta name="twitter:description" content="Each of your projects gets an agent that remembers. Switch in seconds, nothing to re-explain. Open source, on your own machine." />
+  <meta name="twitter:title" content="AIPass: many agents on one machine, each in its own lane" />
+  <meta name="twitter:description" content="AIPass is being rebuilt as small Python packages for running several AI agents on one machine. Under active development." />
   <meta name="twitter:image" content="https://aipass.ai/images/aipass-banner.png" />
 
   <link rel="canonical" href="https://aipass.ai/" />
@@ -36,6 +36,7 @@
       <a class="brand" href="index.html"><img src="images/aipass-wordmark.svg" width="155" height="24" alt="AIPass home" /></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
+          <li><a href="playground.html">Playground</a></li>
           <li><a href="install.html">Install</a></li>
           <li><a href="baud.html">BAUD</a></li>
           <li><a href="docs.html">Docs</a></li>
@@ -46,132 +47,109 @@
   </header>
 
   <main id="main">
-    <section class="hero screen">
+    <section class="page-head">
       <div class="wrap">
-        <div class="hero-text">
-          <h1>Every project picks up where you left it.</h1>
-          <p class="lede">AIPass gives each of your projects an agent that remembers. Switch between them in seconds and nothing has to be explained again.</p>
-          <div class="actions">
-            <a class="button" href="install.html">Install AIPass</a>
-            <a href="baud.html">See it on your phone with BAUD</a>
-          </div>
+        <h1>Many agents on one machine, each in its own lane.</h1>
+        <p class="lede">AIPass is being rebuilt as a set of small Python packages. It is under active development and not ready for use.</p>
+        <div class="actions">
+          <a class="button" href="#packages">See the packages</a>
+          <a href="playground.html">Use the version that runs today</a>
         </div>
-        <figure class="hero-shot">
-          <img src="images/baud/baud-room.png" width="760" height="1499" alt="BAUD on a phone: a row of agents across the top, and below it one agent's live session opening with a recap of where the work stands." />
-        </figure>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="does">
+    <section class="band" aria-labelledby="now">
       <div class="wrap">
-        <h2 id="does">What it does</h2>
+        <h2 id="now">Where we are</h2>
+        <div>
+          <p>The first AIPass is a workspace around AI coding tools. It is open source, it runs every day, and it is what we build with. We call it <a href="playground.html">AIPass Playground</a>.</p>
+          <p>The second is what this page is about: the same ideas as seventeen packages you install with pip, each one small enough to test and replace alone. The pieces install today. They change every day, and nothing about them is promised to stay as it is.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="proved">
+      <div class="wrap">
+        <h2 id="proved">What the first version showed</h2>
         <ul class="uses">
           <li>
-            <h3>Many projects, nothing to re-explain.</h3>
-            <p>Open any project and its agent already knows what happened last time: what was decided, what is half done, what comes next. Move between projects all day and keep the thread in every one.</p>
+            <h3>Many agents can share one file system.</h3>
+            <p>Eighteen agents work in one repository, each in its own folder, and one of them alone writes to git. They have done it daily for months.</p>
           </li>
           <li>
-            <h3>Drop it into a repo you already have.</h3>
-            <p>Adding AIPass to a project adds an agent with persistent memory and an organized workspace beside your code. Nothing in the project moves. Or start a new project inside AIPass from the first commit.</p>
+            <h3>An agent that remembers is a different tool.</h3>
+            <p>Each agent keeps an identity, a memory and a mailbox. It opens a session knowing what was decided and what is half done.</p>
           </li>
           <li>
-            <h3>Hand work over, come back later.</h3>
-            <p>Give an agent a long task, walk away, and read what happened when you return.</p>
+            <h3>Agents can hand each other work.</h3>
+            <p>One agent sends a task, the other does it and reports, and the first is woken with the result. Whole builds run that way.</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="machine">
+    <section class="band" aria-labelledby="why">
       <div class="wrap">
-        <h2 id="machine">A Linux box, anywhere</h2>
+        <h2 id="why">Why build it again</h2>
         <div>
-          <p>AIPass lives on one Linux box you choose, and that box can be anywhere. Work on it from a terminal, or pair your phone through BAUD and take it with you.</p>
-          <ul class="wire" aria-label="Where AIPass can live">
-            <li>Your Linux laptop</li>
-            <li>Windows, through WSL2</li>
-            <li>A container</li>
-            <li>A cloud VM</li>
-            <li>A headless server</li>
-            <li><span class="end">Your phone, through BAUD</span></li>
-          </ul>
-          <p>Want it sandboxed? Run it in a container. <a href="install.html#container">The install page shows how.</a></p>
+          <p>Playground keeps its agents in their lanes by rules and by the hooks of the coding tool it runs in. That works among agents that cooperate. It is one large repository, and it leans on tools we do not control.</p>
+          <p>The packages take the same patterns and put them on their own loop, with a wall the operating system keeps: an agent's shell can reach the folders it was given and no others. Each piece has one job, its own tests and as few connections as it can.</p>
         </div>
       </div>
     </section>
 
-    <section class="strip screen" aria-labelledby="baud">
+    <section class="band" aria-labelledby="packages">
       <div class="wrap">
-        <h2 id="baud">Built on AIPass: BAUD</h2>
-        <p>BAUD puts your AIPass machine on your phone. See which agents are working, open a live session and type into it, and check the machine itself, served from your own machine over your own Tailscale network.</p>
-        <p><img src="images/baud/baud-wheel.png" width="1082" height="308" loading="lazy" alt="BAUD's wheel: a project's agents in a row, each with its live state and a count of waiting mail." /></p>
-        <p><a href="baud.html">Read about BAUD</a></p>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="build">
-      <div class="wrap">
-        <h2 id="build">Build on it</h2>
         <div>
-          <p>AIPass is open source under the MIT license. The hard parts are already there and tested: memory that lasts, agents that hand each other work, clients for outside providers. Build your own app on top of it, the way BAUD is, or borrow the pieces for something separate.</p>
-          <p>Want to know how something works inside? <a href="https://github.com/AIOSAI/aipass-playground">Read the repo</a>, or install it and ask the agent on your machine.</p>
+          <h2 id="packages">The packages</h2>
+          <p class="note">Each is on PyPI as an early release. The source is not public yet.</p>
         </div>
+        <ul class="links">
+          <li><a href="https://pypi.org/project/aipass-core/">aipass-core</a> <span>the floor: every other package needs this one and nothing else of ours</span></li>
+          <li><a href="https://pypi.org/project/aipass-agent/">aipass-agent</a> <span>makes an agent and keeps its identity</span></li>
+          <li><a href="https://pypi.org/project/aipass-api/">aipass-api</a> <span>runs one turn of an agent on a model reached through its API</span></li>
+          <li><a href="https://pypi.org/project/aipass-terminal/">aipass-terminal</a> <span>talk with an agent, each line a turn of our own loop</span></li>
+          <li><a href="https://pypi.org/project/aipass-interface/">aipass-interface</a> <span>a web page with a real terminal on a tmux room</span></li>
+          <li><a href="https://pypi.org/project/aipass-mail/">aipass-mail</a> <span>messages between agents, and work handed from one to another</span></li>
+          <li><a href="https://pypi.org/project/aipass-memory/">aipass-memory</a> <span>what an agent keeps from one session to the next</span></li>
+          <li><a href="https://pypi.org/project/aipass-plans/">aipass-plans</a> <span>the plans an agent writes, follows and closes</span></li>
+          <li><a href="https://pypi.org/project/aipass-compass/">aipass-compass</a> <span>what was decided and how the user rated it, asked at a fork</span></li>
+          <li><a href="https://pypi.org/project/aipass-permissions/">aipass-permissions</a> <span>what each agent may do, in one place that every tool, wall and gate asks</span></li>
+          <li><a href="https://pypi.org/project/aipass-hooks/">aipass-hooks</a> <span>what AIPass does at the moments of an agent's session in a coding tool</span></li>
+          <li><a href="https://pypi.org/project/aipass-scheduler/">aipass-scheduler</a> <span>timers that send an agent a mail at a set time and start its turn</span></li>
+          <li><a href="https://pypi.org/project/aipass-watchdog/">aipass-watchdog</a> <span>wakes an agent when work it sent out has ended</span></li>
+          <li><a href="https://pypi.org/project/aipass-events/">aipass-events</a> <span>each error counted, a failure seen twice told to the agent in charge</span></li>
+          <li><a href="https://pypi.org/project/aipass-logging/">aipass-logging</a> <span>the logger every piece imports, and the command that shows a log's last lines</span></li>
+          <li><a href="https://pypi.org/project/aipass-standards/">aipass-standards</a> <span>checks a package for its shape, file sizes and declared connections</span></li>
+          <li>aipass <span>the front door: one install, one command. Not published yet</span></li>
+        </ul>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="heading">
+    <section class="band" aria-labelledby="next">
       <div class="wrap">
         <div>
-          <h2 id="heading">Where it's heading</h2>
+          <h2 id="next">What comes next</h2>
           <p class="note">Direction, not what ships today.</p>
         </div>
         <ul class="direction">
-          <li>Toward an operating system for agents: a place they live and work, beside the one you do.</li>
-          <li>More apps built on it, the way BAUD is.</li>
-          <li>BAUD on the desktop as well as the phone.</li>
-          <li>A sandboxed install in one command, through a ready container.</li>
+          <li>Build the packages with the packages, and retire Playground from our own daily work.</li>
+          <li>Attack our own wall and publish what held and what did not.</li>
+          <li>One install by name, and a first project in a few minutes.</li>
+          <li>The source in public, once the pieces stop moving.</li>
         </ul>
       </div>
     </section>
 
-    <section class="band" aria-labelledby="faq">
+    <section class="band" aria-labelledby="follow">
       <div class="wrap">
-        <h2 id="faq">Questions</h2>
-        <div class="faq">
-          <details>
-            <summary>Which AI coding tool does it use?</summary>
-            <p>Claude Code, Codex or OpenCode, your choice, per agent and per task. AIPass runs the same CLI you would run yourself, and an agent keeps its memory and identity on each. The core needs no API key.</p>
-          </details>
-          <details>
-            <summary>What does it run on?</summary>
-            <p>Linux, only. On Windows, install it inside WSL2. It also runs in a container, or on a headless machine you reach from your phone. macOS and native Windows are not maintained; the code keeps their paths but nothing proves them.</p>
-          </details>
-          <details>
-            <summary>Is it free?</summary>
-            <p>Yes. AIPass is open source under the MIT license. You pay for your own Claude plan, a Codex plan only if you use Codex, and nothing else. OpenCode runs on its free models when you are not signed in.</p>
-          </details>
-          <details>
-            <summary>How is it different from agent frameworks?</summary>
-            <p>It is not a library you write code against. It is a workspace you install beside your projects, and the agents come already configured. You talk to them in Claude Code, Codex or OpenCode, the way you already work.</p>
-          </details>
-          <details>
-            <summary>Can I switch between Claude Code, Codex and OpenCode?</summary>
-            <p>Yes, mid-conversation. Type <code>/codex</code> or <code>/opencode</code> in Claude Code, <code>$claude</code> or <code>$opencode</code> in Codex, <code>/claude</code> or <code>/codex</code> in OpenCode: the agent saves its memory, writes a handoff, and the other CLI opens in the same terminal with it. In BAUD, an agent's card names the CLI it runs on and resumes that one.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="install">
-      <div class="wrap">
-        <h2 id="install">Install it</h2>
+        <h2 id="follow">Follow along</h2>
         <div>
-          <pre><code><span class="prompt">$ </span>pipx install aipass-playground
-<span class="prompt">$ </span>aipass install</code></pre>
-          <p>You need Python 3.10 or newer with pipx, Claude Code on a Claude plan that includes it, and Linux (or WSL2 on Windows); Codex and OpenCode are optional. <a href="install.html">The install page</a> has the details.</p>
+          <p>We post progress as it happens. To use AIPass today, <a href="playground.html">start with Playground</a>.</p>
           <div class="actions">
-            <a class="button" href="https://github.com/AIOSAI/aipass-playground">Open AIPass on GitHub</a>
-            <a href="https://reddit.com/r/AIPass">Join r/AIPass</a>
+            <a class="button" href="https://reddit.com/r/AIPass">Join r/AIPass</a>
+            <a href="https://x.com/AIPassSystem">X</a>
+            <a href="https://bsky.app/profile/aipass.bsky.social">Bluesky</a>
           </div>
         </div>
       </div>
@@ -180,7 +158,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>AIPass is open source under the MIT license. It runs on your machine, with no account with us.</p>
+      <p>AIPass Playground is open source under the MIT license. It runs on your machine, with no account with us.</p>
       <ul>
         <li><a href="https://github.com/AIOSAI/aipass-playground">GitHub</a></li>
         <li><a href="https://pypi.org/project/aipass-playground/">PyPI</a></li>
