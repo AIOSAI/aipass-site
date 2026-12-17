@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AIPass: many agents on one machine, each in its own lane</title>
-  <meta name="description" content="AIPass is being rebuilt as a set of small Python packages for running several AI agents on one machine. Under active development. The first version, BAUD, is open source and in daily use." />
+  <meta name="description" content="AIPass is being rebuilt as a set of small Python packages for running several AI agents on one machine. Each agent gets an identity, a memory and a mailbox, and stays in the folders it was given. Under active development." />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AIPass" />
@@ -32,13 +32,13 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="soon"><div class="wrap"><p><b>Coming soon.</b> We are building toward what this site describes. Some installs here do not work yet.</p></div></div>
+  <div class="soon"><div class="wrap"><p><b>Coming soon.</b> We are building toward what this page describes. The one-line install is not out yet; the packages below are.</p></div></div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html"><img src="images/aipass-wordmark.svg" width="155" height="24" alt="AIPass home" /></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="baud.html">BAUD</a></li>
+          <li><a href="#packages">Packages</a></li>
           <li><a href="https://github.com/AIOSAI">GitHub</a></li>
         </ul>
       </nav>
@@ -57,9 +57,9 @@
           </div>
           <div class="actions">
             <a class="button" href="#packages">See the packages</a>
-            <a href="baud.html">Use the version that runs today</a>
+            <a href="#how">How it works</a>
           </div>
-          <p class="by">Built by one person and eighteen agents, on the version before this one.</p>
+          <p class="by">Built by one person and a team of agents. They did most of the typing.</p>
         </div>
         <figure class="lanes">
           <ol>
@@ -82,42 +82,45 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="now">
+    <section class="band" aria-labelledby="how">
       <div class="wrap">
-        <h2 id="now">Where we are</h2>
-        <div>
-          <p>The first AIPass is a workspace around AI coding tools. It is open source, it runs every day, and it is what we build with. You install it as <a href="baud.html">BAUD</a>, which puts it on your phone as well.</p>
-          <p>The second is what this page is about: the same ideas as seventeen packages you install with pip, each one small enough to test and replace alone. The pieces install today. They change every day, and nothing about them is promised to stay as it is.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="proved">
-      <div class="wrap">
-        <h2 id="proved">What the first version showed</h2>
+        <h2 id="how">How it works</h2>
         <ul class="uses">
           <li>
-            <h3>Many agents can share one file system.</h3>
-            <p>Eighteen agents work in one repository, each in its own folder, and one of them alone writes to git. They have done it daily for months.</p>
+            <h3>Every agent is somebody.</h3>
+            <p>An agent has a name, a memory and a mailbox. It opens a session knowing what was decided and what is half done.</p>
           </li>
           <li>
-            <h3>An agent that remembers is a different tool.</h3>
-            <p>Each agent keeps an identity, a memory and a mailbox. It opens a session knowing what was decided and what is half done.</p>
+            <h3>Agents hand each other work.</h3>
+            <p>One sends a task as mail, the other does it and reports, and the first is woken with the result. Whole builds run that way.</p>
           </li>
           <li>
-            <h3>Agents can hand each other work.</h3>
-            <p>One agent sends a task, the other does it and reports, and the first is woken with the result. Whole builds run that way.</p>
+            <h3>Each one stays in its lane.</h3>
+            <p>An agent's shell can reach the folders it was given and no others. The operating system keeps that wall, not a rule the agent is asked to follow.</p>
           </li>
         </ul>
       </div>
     </section>
 
+    <section class="band" aria-labelledby="start">
+      <div class="wrap">
+        <h2 id="start">Two commands in</h2>
+        <div>
+          <p>Talk with an agent in your terminal, each line a turn of AIPass's own loop:</p>
+          <p><code>aipass terminal open scout</code></p>
+          <p>Or open the same room in a browser, with a real terminal in the page:</p>
+          <p><code>aipass interface serve</code></p>
+          <p>AIPass runs on your machine. The model is yours to choose, and there is no account with us.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="band" aria-labelledby="why">
       <div class="wrap">
-        <h2 id="why">Why build it again</h2>
+        <h2 id="why">Small pieces on purpose</h2>
         <div>
-          <p>The first version keeps its agents in their lanes by rules and by the hooks of the coding tool it runs in. That works among agents that cooperate. It is one large repository, and it leans on tools we do not control.</p>
-          <p>The packages take the same patterns and put them on their own loop, with a wall the operating system keeps: an agent's shell can reach the folders it was given and no others. Each piece has one job, its own tests and as few connections as it can.</p>
+          <p>AIPass is seventeen packages, not one program. Each has one job, its own tests and as few connections to the others as it can. Take the mail without the memory, or the wall without either.</p>
+          <p>The patterns are not new to us. We proved them in an earlier AIPass, where eighteen agents share one repository every day, and that version is what we build this one with. <a href="https://github.com/AIOSAI/aipass-playground">It is open source.</a></p>
         </div>
       </div>
     </section>
@@ -157,7 +160,7 @@
           <p class="note">Direction, not what ships today.</p>
         </div>
         <ul class="direction">
-          <li>Build the packages with the packages, and retire the first version from our own daily work.</li>
+          <li>Build the packages with the packages, every day.</li>
           <li>Attack our own wall and publish what held and what did not.</li>
           <li>One install by name, and a first project in a few minutes.</li>
           <li>The source in public, once the pieces stop moving.</li>
@@ -169,7 +172,7 @@
       <div class="wrap">
         <h2 id="follow">Follow along</h2>
         <div>
-          <p>We post progress as it happens. To use AIPass today, <a href="baud.html">start with BAUD</a>.</p>
+          <p>We post progress as it happens.</p>
           <div class="actions">
             <a class="button" href="https://reddit.com/r/AIPass">Join r/AIPass</a>
             <a href="https://x.com/AIPassSystem">X</a>
@@ -182,10 +185,10 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>BAUD is open source under the MIT license. It runs on your machine, with no account with us.</p>
+      <p>AIPass runs on your machine, with no account with us.</p>
       <ul>
         <li><a href="https://github.com/AIOSAI">GitHub</a></li>
-        <li><a href="https://pypi.org/project/aipass-playground/">PyPI</a></li>
+        <li><a href="https://pypi.org/project/aipass-core/">PyPI</a></li>
         <li><a href="https://reddit.com/r/AIPass">r/AIPass</a></li>
         <li><a href="https://x.com/AIPassSystem">X</a></li>
         <li><a href="https://bsky.app/profile/aipass.bsky.social">Bluesky</a></li>
