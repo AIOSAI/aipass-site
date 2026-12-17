@@ -238,7 +238,7 @@
       }, function () {});
     });
 
-    // The agents: each a turning sphere of points that swells while it is the one speaking.
+    // The agents: each a dark disc with eyes and a glow in its lane's colour that brightens while it is the one speaking.
     (function () {
       var orbs = [].map.call(document.querySelectorAll(".orb"), function (c, i) {
         return { el: c, g: c.getContext("2d"), s: c.width, c: getComputedStyle(c).color, i: i, e: 0.3, a: i * 2, x: 0, y: 0 };
@@ -246,57 +246,30 @@
       if (!orbs.length) return;
       var mouse = null;
       addEventListener("mousemove", function (ev) { mouse = [ev.clientX, ev.clientY]; });
-      var N = 260, pts = [], last = 0;
-      for (var n = 0; n < N; n++) {
-        var y = 1 - (n / (N - 1)) * 2, r = Math.sqrt(1 - y * y), ph = n * 2.399963;
-        pts.push([Math.cos(ph) * r, y, Math.sin(ph) * r]);
-      }
       function tint(c, a) { return c.replace("rgb(", "rgba(").replace(")", ", " + a + ")"); }
       function draw(ms) {
-        var t = ms / 1000, dt = Math.min(0.05, t - last), turn = Math.floor(t / 2.4) % orbs.length;
-        last = t;
+        var t = ms / 1000, turn = Math.floor(t / 2.4) % orbs.length;
         orbs.forEach(function (o) {
-          var g = o.g, s = o.s, h = s / 2, R = s * 0.33;
+          var g = o.g, s = o.s, h = s / 2;
           o.e += ((o.i === turn ? 1 : 0.25) - o.e) * 0.06;
-          o.a += dt * (0.5 + 0.7 * o.e);
+          var hr = s * (0.25 + 0.012 * Math.sin(t * 2 + o.i));
           g.clearRect(0, 0, s, s);
-          var glow = g.createRadialGradient(h, h, 0, h, h, h);
-          glow.addColorStop(0, tint(o.c, 0.3 + 0.3 * o.e));
+          var glow = g.createRadialGradient(h, h, hr * 0.9, h, h, h);
+          glow.addColorStop(0, tint(o.c, 1));
+          glow.addColorStop(0.18, tint(o.c, 0.45 + 0.4 * o.e));
+          glow.addColorStop(0.55, tint(o.c, 0.1 + 0.2 * o.e));
           glow.addColorStop(1, tint(o.c, 0));
           g.globalAlpha = 1;
           g.fillStyle = glow;
           g.fillRect(0, 0, s, s);
-          g.fillStyle = o.c;
-          var ca = Math.cos(o.a), sa = Math.sin(o.a);
-          pts.forEach(function (p) {
-            var k = 1 + 0.14 * o.e * Math.sin(p[1] * 5 + t * 3 + o.i);
-            var x = (p[0] * ca + p[2] * sa) * k, z = (p[2] * ca - p[0] * sa) * k, d = (z + 1.3) / 2.3;
-            g.globalAlpha = Math.min(1, 0.2 + 0.8 * d);
-            g.beginPath();
-            g.arc(h + x * R, h + p[1] * k * R, s * (0.007 + 0.014 * d), 0, 6.3);
-            g.fill();
-          });
-          // two tilted rings round the core, then the bright heart that beats with the voice
-          g.lineWidth = s * 0.008;
-          g.strokeStyle = o.c;
-          [0.52, 0.7].forEach(function (q, j) {
-            g.globalAlpha = 0.5 - 0.15 * j;
-            g.setLineDash(j ? [s * 0.03, s * 0.03] : []);
-            g.beginPath();
-            g.ellipse(h, h, R * q, R * q * 0.38, (j ? -1 : 1) * o.a * 0.6 + j, 0, 6.3);
-            g.stroke();
-          });
-          g.setLineDash([]);
-          var hr = R * (0.68 + 0.12 * o.e + 0.03 * Math.sin(t * 2 + o.i));
-          var heart = g.createRadialGradient(h, h, 0, h, h, hr);
-          heart.addColorStop(0, "rgba(255, 255, 255, 1)");
-          heart.addColorStop(0.55, "rgba(255, 255, 255, 0.9)");
-          heart.addColorStop(0.8, tint(o.c, 0.45));
-          heart.addColorStop(1, tint(o.c, 0));
-          g.globalAlpha = 1;
-          g.fillStyle = heart;
-          g.fillRect(0, 0, s, s);
-          // the heart has eyes: they follow the pointer, or with none the agent that is speaking, and blink now and then
+          g.beginPath();
+          g.arc(h, h, hr, 0, 6.3);
+          g.fillStyle = "#23202b";
+          g.fill();
+          g.lineWidth = s * 0.012;
+          g.strokeStyle = "rgba(255, 255, 255, 0.9)";
+          g.stroke();
+          // the disc has eyes: they follow the pointer, or with none the agent that is speaking, and blink now and then
           var box = o.el.getBoundingClientRect(), bx = box.left + box.width / 2, by = box.top + box.height / 2, tx = 0, ty = 0;
           if (mouse) { tx = mouse[0] - bx; ty = mouse[1] - by; }
           else if (o.i !== turn) { ty = o.i < turn ? 1 : -1; }
@@ -304,7 +277,7 @@
           o.x += (tx / len * reach - o.x) * 0.12;
           o.y += (ty / len * reach - o.y) * 0.12;
           var lid = (ms + o.i * 1300) % 4700 < 140 ? 0.15 : 1, ex = h + o.x * hr * 0.3, ey = h + o.y * hr * 0.28;
-          g.fillStyle = "#23202b";
+          g.fillStyle = "#fbf7ef";
           [-1, 1].forEach(function (side) {
             g.beginPath();
             g.ellipse(ex + side * hr * 0.24, ey, hr * 0.1, hr * 0.15 * lid, 0, 0, 6.3);
