@@ -32,13 +32,13 @@
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="soon"><div class="wrap"><p><b>Coming soon.</b> We are building toward what this page describes. The one-line install is not out yet; the packages below are.</p></div></div>
+  <div class="soon"><div class="wrap"><p><b>Coming soon.</b> We are building toward what this page describes. The one-line install is not out yet; the packages are.</p></div></div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html"><img src="images/aipass-wordmark.svg" width="155" height="24" alt="AIPass home" /></a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="#packages">Packages</a></li>
+          <li><a href="packages.html">Packages</a></li>
           <li><a href="https://github.com/AIOSAI">GitHub</a></li>
         </ul>
       </nav>
@@ -56,7 +56,7 @@
             <button type="button" id="copy">Copy</button>
           </div>
           <div class="actions">
-            <a class="button" href="#packages">See the packages</a>
+            <a class="button" href="packages.html">See the packages</a>
             <a href="#how">How it works</a>
           </div>
           <p class="by">Built by one person and a team of agents. They did most of the typing.</p>
@@ -128,37 +128,9 @@
       <div class="wrap">
         <h2 id="why">Small pieces on purpose</h2>
         <div>
-          <p>AIPass is seventeen packages, not one program. Each has one job, its own tests and as few connections to the others as it can. Take the mail without the memory, or the wall without either.</p>
+          <p>AIPass is seventeen packages, not one program. Each has one job, its own tests and as few connections to the others as it can. Take the mail without the memory, or the wall without either. <a href="packages.html">See all seventeen.</a></p>
           <p>The patterns are not new to us. We proved them in an earlier AIPass, where eighteen agents share one repository every day, and that version is what we build this one with. <a href="https://github.com/AIOSAI/aipass-playground">It is open source.</a></p>
         </div>
-      </div>
-    </section>
-
-    <section class="band" aria-labelledby="packages">
-      <div class="wrap">
-        <div>
-          <h2 id="packages">The packages</h2>
-          <p class="note">Each is on PyPI as an early release. The source is not public yet.</p>
-        </div>
-        <ul class="pkgs">
-          <li><a href="https://pypi.org/project/aipass-core/">aipass-core</a> <span>the floor: every other package needs this one and nothing else of ours</span></li>
-          <li><a href="https://pypi.org/project/aipass-agent/">aipass-agent</a> <span>makes an agent and keeps its identity</span></li>
-          <li><a href="https://pypi.org/project/aipass-api/">aipass-api</a> <span>runs one turn of an agent on a model reached through its API</span></li>
-          <li><a href="https://pypi.org/project/aipass-terminal/">aipass-terminal</a> <span>talk with an agent, each line a turn of our own loop</span></li>
-          <li><a href="https://pypi.org/project/aipass-interface/">aipass-interface</a> <span>a web page with a real terminal on a tmux room</span></li>
-          <li><a href="https://pypi.org/project/aipass-mail/">aipass-mail</a> <span>messages between agents, and work handed from one to another</span></li>
-          <li><a href="https://pypi.org/project/aipass-memory/">aipass-memory</a> <span>what an agent keeps from one session to the next</span></li>
-          <li><a href="https://pypi.org/project/aipass-plans/">aipass-plans</a> <span>the plans an agent writes, follows and closes</span></li>
-          <li><a href="https://pypi.org/project/aipass-compass/">aipass-compass</a> <span>what was decided and how the user rated it, asked at a fork</span></li>
-          <li><a href="https://pypi.org/project/aipass-permissions/">aipass-permissions</a> <span>what each agent may do, in one place that every tool, wall and gate asks</span></li>
-          <li><a href="https://pypi.org/project/aipass-hooks/">aipass-hooks</a> <span>what AIPass does at the moments of an agent's session in a coding tool</span></li>
-          <li><a href="https://pypi.org/project/aipass-scheduler/">aipass-scheduler</a> <span>timers that send an agent a mail at a set time and start its turn</span></li>
-          <li><a href="https://pypi.org/project/aipass-watchdog/">aipass-watchdog</a> <span>wakes an agent when work it sent out has ended</span></li>
-          <li><a href="https://pypi.org/project/aipass-events/">aipass-events</a> <span>each error counted, a failure seen twice told to the agent in charge</span></li>
-          <li><a href="https://pypi.org/project/aipass-logging/">aipass-logging</a> <span>the logger every piece imports, and the command that shows a log's last lines</span></li>
-          <li><a href="https://pypi.org/project/aipass-standards/">aipass-standards</a> <span>checks a package for its shape, file sizes and declared connections</span></li>
-          <li><b>aipass</b> <span>the front door: one install, one command</span></li>
-        </ul>
       </div>
     </section>
 
