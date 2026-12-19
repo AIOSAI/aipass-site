@@ -268,7 +268,7 @@
 
     <section class="band" aria-labelledby="why">
       <div class="wrap">
-        <h2 id="why">Why eighteen packages and not one program</h2>
+        <h2 id="why">Why many packages and not one program</h2>
         <div>
           <p>The first AIPass was one program, where eighteen agents share one repository every day. <a href="https://github.com/AIOSAI/aipass-playground">It is open source</a>, it proved the patterns, and it is what we build this one with. It also taught us its cost: every part leaned on the others, so one developer could not keep it up. The new AIPass is the same patterns cut into Python packages, each installed on its own.</p>
           <ul class="direction">
@@ -278,6 +278,7 @@
             <li><b>Switch one off and see what falls.</b> <code>aipass off memory</code>, and a hidden tie between two pieces shows at once.</li>
             <li><b>Swap one for another.</b> To try a different memory, switch ours off and install the other. That is the aim: the switch works today, and the swap is not yet tried.</li>
             <li><b>Scale the piece that is slow.</b> When core slows down we make core faster, and when logging reaches its limit we harden logging. Nothing else is rebuilt.</li>
+            <li><b>Grow by adding a piece.</b> There is no fixed number of packages. A new need gets a new piece, and core finds it without being changed.</li>
             <li><b>Call a piece finished.</b> A package can be done at a version while its neighbours still change.</li>
           </ul>
           <p>It is still a lot for one developer, but it can be held one piece at a time. <a href="packages.html">See how the pieces fit.</a></p>
