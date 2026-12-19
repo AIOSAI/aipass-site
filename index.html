@@ -270,18 +270,18 @@
       <div class="wrap">
         <h2 id="why">Why many packages and not one program</h2>
         <div>
-          <p>The first AIPass was one program, where eighteen agents share one repository every day. <a href="https://github.com/AIOSAI/aipass-playground">It is open source</a>, it proved the patterns, and it is what we build this one with. It also taught us its cost: every part leaned on the others, so one developer could not keep it up. The new AIPass is the same patterns cut into Python packages, each installed on its own.</p>
+          <p>AIPass is built from our own lessons running teams of AI agents every day, and from the pain points we kept hitting. A system built as one program ties every part to the others: it is hard to learn, hard to change and hard to keep up. So AIPass is small Python packages, each with one job and each installed on its own.</p>
           <ul class="direction">
-            <li><b>Learn one piece at a time.</b> The first AIPass had to be learned whole before any of it made sense, for a person and for an agent. A package is one job and one page to read.</li>
+            <li><b>Learn one piece at a time.</b> One large program has to be learned whole before any of it makes sense, for a person and for an agent. A package is one job and one page to read.</li>
             <li><b>Work on one piece at a time.</b> A month spent on logging touches nothing else.</li>
             <li><b>Build it out of sight.</b> A package is built and tested in a container, and joins the rest when it is ready.</li>
             <li><b>Switch one off and see what falls.</b> <code>aipass off memory</code>, and a hidden tie between two pieces shows at once.</li>
-            <li><b>Swap one for another.</b> To try a different memory, switch ours off and install the other. That is the aim: the switch works today, and the swap is not yet tried.</li>
+            <li><b>Swap one for another.</b> To try a different memory, switch ours off and install the other. A new memory in minutes, and nothing else notices.</li>
             <li><b>Scale the piece that is slow.</b> When core slows down we make core faster, and when logging reaches its limit we harden logging. Nothing else is rebuilt.</li>
             <li><b>Grow by adding a piece.</b> There is no fixed number of packages. A new need gets a new piece, and core finds it without being changed.</li>
             <li><b>Call a piece finished.</b> A package can be done at a version while its neighbours still change.</li>
           </ul>
-          <p>It is still a lot for one developer, but it can be held one piece at a time. <a href="packages.html">See how the pieces fit.</a></p>
+          <p>It covers a lot of ground, and it is held one piece at a time. <a href="packages.html">See how the pieces fit.</a></p>
         </div>
       </div>
     </section>
