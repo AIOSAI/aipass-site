@@ -221,10 +221,18 @@
 
     <section class="band" aria-labelledby="why">
       <div class="wrap">
-        <h2 id="why">Small pieces on purpose</h2>
+        <h2 id="why">Why eighteen packages and not one program</h2>
         <div>
-          <p>AIPass is eighteen packages, not one program. Each has one job, its own tests and as few connections to the others as it can. Take the mail without the memory, or the wall without either. <a href="packages.html">See how they fit.</a></p>
-          <p>The patterns are not new to us. We proved them in an earlier AIPass, where eighteen agents share one repository every day, and that version is what we build this one with. <a href="https://github.com/AIOSAI/aipass-playground">It is open source.</a></p>
+          <p>The first AIPass was one program, where eighteen agents share one repository every day. <a href="https://github.com/AIOSAI/aipass-playground">It is open source</a>, it proved the patterns, and it is what we build this one with. It also taught us its cost: every part leaned on the others, so one developer could not keep it up. The new AIPass is the same patterns cut into Python packages, each installed on its own.</p>
+          <ul class="direction">
+            <li><b>Work on one piece at a time.</b> A month spent on logging touches nothing else.</li>
+            <li><b>Build it out of sight.</b> A package is built and tested in a container, and joins the rest when it is ready.</li>
+            <li><b>Switch one off and see what falls.</b> <code>aipass off memory</code>, and a hidden tie between two pieces shows at once.</li>
+            <li><b>Swap one for another.</b> To try a different memory, switch ours off and install the other. That is the aim: the switch works today, and the swap is not yet tried.</li>
+            <li><b>Scale the piece that is slow.</b> When core slows down we make core faster, and when logging reaches its limit we harden logging. Nothing else is rebuilt.</li>
+            <li><b>Call a piece finished.</b> A package can be done at a version while its neighbours still change.</li>
+          </ul>
+          <p>It is still a lot for one developer, but it can be held one piece at a time. <a href="packages.html">See how the pieces fit.</a></p>
         </div>
       </div>
     </section>
