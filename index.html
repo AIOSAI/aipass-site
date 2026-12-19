@@ -4,19 +4,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AIPass: many agents on one machine, each in its own lane</title>
+  <title>AIPass: a team of AI agents for your code, on your own machine</title>
   <meta name="description" content="AIPass is being rebuilt as a set of small Python packages for running several AI agents on one machine. Each agent gets an identity, a memory and a mailbox, and stays in the folders it was given. Under active development." />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AIPass" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AIPass: many agents on one machine, each in its own lane" />
+  <meta property="og:title" content="AIPass: a team of AI agents for your code, on your own machine" />
   <meta property="og:description" content="AIPass is being rebuilt as small Python packages for running several AI agents on one machine. Under active development." />
   <meta property="og:url" content="https://aipass.ai/" />
   <meta property="og:image" content="https://aipass.ai/images/aipass-banner.png" />
   <meta property="og:image:alt" content="The AIPass wordmark" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AIPass: many agents on one machine, each in its own lane" />
+  <meta name="twitter:title" content="AIPass: a team of AI agents for your code, on your own machine" />
   <meta name="twitter:description" content="AIPass is being rebuilt as small Python packages for running several AI agents on one machine. Under active development." />
   <meta name="twitter:image" content="https://aipass.ai/images/aipass-banner.png" />
 
@@ -49,8 +49,8 @@
     <section class="open">
       <div class="wrap">
         <div>
-          <h1>Many agents on one machine, each in its own lane.</h1>
-          <p class="lede">AIPass gives every agent an identity, a memory and a mailbox, and keeps each one to the folders it was given.</p>
+          <h1>A team of AI agents for your code, on your own machine.</h1>
+          <p class="lede">One agent cannot hold a whole codebase in its head. With AIPass you run many: each owns one part, remembers it between sessions, takes work by mail and is kept out of the others' files. You talk to one, and it hands out the rest.</p>
           <div class="try">
             <code id="cmd"><span class="prompt">$ </span>pipx install aipass</code>
             <button type="button" id="copy">Copy</button>
@@ -67,31 +67,74 @@
               <canvas class="orb" width="208" height="208" aria-hidden="true"></canvas>
               <div>
                 <div class="who"><b>orchestrator</b><span class="where">sees every project</span></div>
-                <p>“Count the test files in canary-test.”</p>
+                <p>“Move the shell's wall out of the agent package and into permissions.”</p>
               </div>
             </li>
             <li>
               <canvas class="orb" width="208" height="208" aria-hidden="true"></canvas>
               <div>
-                <div class="who"><b>manager</b><span class="where">~/projects/canary-test</span></div>
-                <p>“Builder, count the lines of test_sum_args.py. I'll count the files.”</p>
+                <div class="who"><b>builder</b><span class="where">owns the agent package</span></div>
+                <p>“Moved. 339 tests pass.”</p>
               </div>
             </li>
             <li>
               <canvas class="orb" width="208" height="208" aria-hidden="true"></canvas>
               <div>
-                <div class="who"><b>builder</b><span class="where">~/projects/canary-test/builder</span></div>
-                <p>“25 lines.”</p>
-                <p class="back">One report goes back up: 25 lines, 11 test files.</p>
+                <div class="who"><b>orchestrator</b><span class="where">checks before it ships</span></div>
+                <p>“I ran them myself and 10 fail. Find out why.”</p>
+                <p class="back">Second report: the tests leaned on /tmp. Fixed, 341 pass, shipped.</p>
               </div>
             </li>
           </ol>
-          <figcaption>A real run from our test project. Work goes down as mail and comes back as one report.</figcaption>
+          <figcaption>A real exchange from building AIPass itself, 19 December. The agent that builds is never the one that checks.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="feat" id="how" aria-labelledby="f-who">
+    <section class="band" id="how" aria-labelledby="fleet">
+      <div class="wrap">
+        <div>
+          <h2 id="fleet">One you talk to, many that work</h2>
+          <p class="note">Each project has a manager that knows it. Each manager has builders. A task goes down as mail and one report comes back up.</p>
+        </div>
+        <figure class="graph wide">
+          <svg viewBox="0 0 900 330" role="img" aria-label="You talk to the orchestrator. It hands work to the manager of each of three projects, and each manager hands work to its own builders inside that project's folder.">
+            <rect class="node" x="390" y="14" width="120" height="34" rx="9" />
+            <text x="450" y="36">you</text>
+            <path class="edge back" d="M450 48 V84" />
+            <rect class="node" x="360" y="84" width="180" height="38" rx="9" />
+            <text x="450" y="108">orchestrator</text>
+            <text class="cap" x="660" y="108">sees every project</text>
+
+            <path class="edge e1" d="M450 122 C450 155 151 150 151 180" />
+            <path class="edge e2" d="M450 122 V180" />
+            <path class="edge e3" d="M450 122 C450 155 749 150 749 180" />
+
+            <rect class="lane n1" x="16" y="180" width="270" height="136" rx="12" />
+            <text class="cap" x="151" y="202">~/projects/site</text>
+            <rect class="node" x="91" y="214" width="120" height="30" rx="8" /><text x="151" y="234">manager</text>
+            <rect class="node" x="30" y="270" width="116" height="30" rx="8" /><text x="88" y="290">builder</text>
+            <rect class="node" x="156" y="270" width="116" height="30" rx="8" /><text x="214" y="290">builder</text>
+            <path class="edge e1" d="M151 244 V257 H88 V270" /><path class="edge e1" d="M151 257 H214 V270" />
+
+            <rect class="lane n2" x="315" y="180" width="270" height="136" rx="12" />
+            <text class="cap" x="450" y="202">~/projects/api</text>
+            <rect class="node" x="390" y="214" width="120" height="30" rx="8" /><text x="450" y="234">manager</text>
+            <rect class="node" x="329" y="270" width="116" height="30" rx="8" /><text x="387" y="290">builder</text>
+            <rect class="node" x="455" y="270" width="116" height="30" rx="8" /><text x="513" y="290">tester</text>
+            <path class="edge e2" d="M450 244 V257 H387 V270" /><path class="edge e2" d="M450 257 H513 V270" />
+
+            <rect class="lane n3" x="614" y="180" width="270" height="136" rx="12" />
+            <text class="cap" x="749" y="202">~/projects/docs</text>
+            <rect class="node" x="689" y="214" width="120" height="30" rx="8" /><text x="749" y="234">manager</text>
+            <rect class="node" x="691" y="270" width="116" height="30" rx="8" /><text x="749" y="290">writer</text>
+            <path class="edge e3" d="M749 244 V270" />
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="feat" aria-labelledby="f-who">
       <div class="wrap">
         <div>
           <p class="kicker">Identity</p>
