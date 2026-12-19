@@ -978,6 +978,80 @@ pre .prompt {
   }
 }
 
+/* The close: one dark panel that ends the page */
+
+.close .wrap {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.close .panel {
+  padding: clamp(2rem, 6vw, 4.5rem);
+  border-radius: 22px;
+  background: var(--ink);
+  text-align: center;
+}
+
+.close .kicker {
+  max-width: none;
+  margin: 0 0 0.75rem;
+  color: var(--sun);
+}
+
+.close h2 {
+  max-width: 16ch;
+  margin: 0 auto 1rem;
+  color: var(--paper);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.close p {
+  max-width: 46ch;
+  margin: 0 auto 2rem;
+  color: #c9c3d6;
+}
+
+.close .ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.close .ways a {
+  display: block;
+  min-width: 10.5rem;
+  padding: 0.85rem 1.25rem;
+  border: 1px solid #5d586c;
+  border-radius: 12px;
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.close .ways a:hover,
+.close .ways a:focus-visible {
+  border-color: var(--sun);
+}
+
+.close .ways a.first {
+  border-color: var(--sun);
+  background: var(--sun);
+  color: var(--ink);
+}
+
+.close .ways span {
+  display: block;
+  font-size: var(--size-s);
+  font-weight: 400;
+  opacity: 0.8;
+}
+
 /* The packages: a card each */
 
 .pkgs {
