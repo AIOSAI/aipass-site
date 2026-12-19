@@ -944,6 +944,24 @@ pre .prompt {
   stroke: var(--lane-2);
 }
 
+.graph .e0 {
+  stroke: #5d586c;
+}
+
+.graph .e3 {
+  stroke: var(--lane-3);
+}
+
+/* shortcut: the wide map scrolls sideways on a phone; redraw it stacked if phones matter */
+.graph.wide {
+  grid-column: 1 / -1;
+  overflow-x: auto;
+}
+
+.graph.wide svg {
+  min-width: 44rem;
+}
+
 .graph .back {
   stroke: var(--sun);
 }

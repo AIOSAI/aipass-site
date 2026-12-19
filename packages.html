@@ -4,14 +4,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AIPass packages: seventeen small pieces</title>
-  <meta name="description" content="The seventeen Python packages that make up AIPass, each with one job: agents, mail, memory, plans, permissions and the rest. Early releases on PyPI." />
+  <title>AIPass packages: eighteen small pieces</title>
+  <meta name="description" content="The eighteen Python packages that make up AIPass, each with one job: agents, mail, memory, plans, permissions and the rest. Early releases on PyPI." />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AIPass" />
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AIPass packages: seventeen small pieces" />
-  <meta property="og:description" content="The seventeen Python packages that make up AIPass, each with one job. Early releases on PyPI." />
+  <meta property="og:title" content="AIPass packages: eighteen small pieces" />
+  <meta property="og:description" content="The eighteen Python packages that make up AIPass, each with one job. Early releases on PyPI." />
   <meta property="og:url" content="https://aipass.ai/packages.html" />
   <meta property="og:image" content="https://aipass.ai/images/aipass-banner.png" />
   <meta property="og:image:alt" content="The AIPass wordmark" />
@@ -24,7 +24,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png" />
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&display=swap" />
-  <link rel="stylesheet" href="css/index.css?v=20261217e" />
+  <link rel="stylesheet" href="css/index.css?v=20261219a" />
 </head>
 
 <body>
@@ -45,8 +45,65 @@
   <main id="main">
     <section class="page-head">
       <div class="wrap">
-        <h1>Seventeen small pieces.</h1>
+        <h1>Eighteen small pieces.</h1>
         <p class="lede">Each package has one job, its own tests and as few connections to the others as it can. Take them all through the front door, or only the ones you need. Each is on PyPI as an early release, and they change every day.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="g-map">
+      <div class="wrap">
+        <div>
+          <h2 id="g-map">How they fit</h2>
+          <p class="note">Every piece stands on core. Ten of the eighteen need nothing more than core and the log; the rest use a neighbour, and we are loosening those ties now.</p>
+        </div>
+        <figure class="graph wide">
+          <svg viewBox="0 0 900 380" role="img" aria-label="The front door installs everything. Under it sits aipass-core, and on core stand five groups of pieces: an agent, talking to one, working together, staying in lane and keeping it running.">
+            <rect class="node" x="370" y="16" width="160" height="40" rx="10" />
+            <text x="450" y="40">aipass</text>
+            <text class="cap sun" x="650" y="40">one install, one command</text>
+            <path class="edge back" d="M450 56 V96" />
+            <rect class="node" x="330" y="96" width="240" height="44" rx="10" />
+            <text x="450" y="122">aipass-core</text>
+            <text class="cap" x="700" y="122">router · on/off switch · signals</text>
+
+            <path class="edge e1" d="M450 140 C450 175 98 165 98 200" />
+            <path class="edge e0" d="M450 140 C450 175 274 165 274 200" />
+            <path class="edge e2" d="M450 140 V200" />
+            <path class="edge e3" d="M450 140 C450 175 626 165 626 200" />
+            <path class="edge e0" d="M450 140 C450 175 802 165 802 200" />
+
+            <rect class="lane n1" x="16" y="200" width="164" height="164" rx="12" />
+            <text class="cap" x="98" y="224">an agent</text>
+            <text x="98" y="252">agent</text>
+            <text x="98" y="274">memory</text>
+            <text x="98" y="296">api</text>
+
+            <rect class="node" x="192" y="200" width="164" height="164" rx="12" />
+            <text class="cap" x="274" y="224">talking to one</text>
+            <text x="274" y="252">terminal</text>
+            <text x="274" y="274">interface</text>
+
+            <rect class="lane n2" x="368" y="200" width="164" height="164" rx="12" />
+            <text class="cap" x="450" y="224">working together</text>
+            <text x="450" y="252">mail</text>
+            <text x="450" y="274">plans</text>
+            <text x="450" y="296">compass</text>
+            <text x="450" y="318">scheduler</text>
+            <text x="450" y="340">watchdog</text>
+
+            <rect class="lane n3" x="544" y="200" width="164" height="164" rx="12" />
+            <text class="cap" x="626" y="224">staying in lane</text>
+            <text x="626" y="252">permissions</text>
+            <text x="626" y="274">hooks</text>
+            <text x="626" y="296">standards</text>
+
+            <rect class="node" x="720" y="200" width="164" height="164" rx="12" />
+            <text class="cap" x="802" y="224">keeping it running</text>
+            <text x="802" y="252">logging</text>
+            <text x="802" y="274">events</text>
+            <text x="802" y="296">medic</text>
+          </svg>
+        </figure>
       </div>
     </section>
 
@@ -100,7 +157,8 @@
       <div class="wrap">
         <h2 id="g-run">Keeping it running</h2>
         <ul class="pkgs">
-          <li><a href="https://pypi.org/project/aipass-events/">aipass-events</a> <span>each error counted, a failure seen twice told to the agent in charge</span></li>
+          <li><a href="https://pypi.org/project/aipass-events/">aipass-events</a> <span>the signals every piece shares (created, changed, failed and the rest), and a history of each one fired</span></li>
+          <li><a href="https://pypi.org/project/aipass-medic/">aipass-medic</a> <span>each error counted, a failure seen twice told to the agent in charge</span></li>
           <li><a href="https://pypi.org/project/aipass-logging/">aipass-logging</a> <span>the logger every piece imports, and the command that shows a log's last lines</span></li>
         </ul>
       </div>
