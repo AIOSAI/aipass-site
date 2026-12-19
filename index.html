@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png" />
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&display=swap" />
-  <link rel="stylesheet" href="css/index.css?v=20261219d" />
+  <link rel="stylesheet" href="css/index.css?v=20261219e" />
 </head>
 
 <body>
@@ -141,12 +141,10 @@
           <li>
             <span class="n" aria-hidden="true">1</span>
             <div class="graph card">
-              <svg viewBox="0 0 240 130" role="img" aria-label="You send one line to the orchestrator: add rate limiting to the API.">
-                <path class="edge back" d="M74 37 H128" />
-                <path class="edge back" d="M44 52 V78" />
-                <rect class="node ns" x="14" y="22" width="60" height="30" rx="8" /><text x="44" y="41">you</text>
-                <rect class="node" x="128" y="22" width="100" height="30" rx="8" /><text x="178" y="41">orchestrator</text>
-                <rect class="node ns" x="10" y="78" width="220" height="34" rx="9" /><text class="cap sun" x="120" y="99">“Add rate limiting to the API.”</text>
+              <svg viewBox="0 0 200 160" role="img" aria-label="You, joined by one line to the orchestrator.">
+                <path class="edge back" d="M100 56 V100" />
+                <rect class="node ns" x="66" y="20" width="68" height="36" rx="9" /><text x="100" y="43">you</text>
+                <rect class="node" x="36" y="100" width="128" height="36" rx="9" /><text x="100" y="123">orchestrator</text>
               </svg>
               <div>
                 <h3>You ask.</h3>
@@ -158,16 +156,16 @@
           <li>
             <span class="n" aria-hidden="true">2</span>
             <div class="graph card">
-              <svg viewBox="0 0 240 130" role="img" aria-label="The API project's manager, joined to what was decided and what is half done.">
-                <rect class="lane n2" x="6" y="6" width="228" height="118" rx="12" />
-                <text class="cap" x="120" y="23">~/projects/api</text>
-                <path class="edge e2" d="M70 74 C100 74 100 50 128 50" />
-                <path class="edge e2" d="M70 74 C100 74 100 98 128 98" />
-                <circle class="core c2" cx="50" cy="74" r="20" />
-                <circle class="eye" cx="44" cy="72" r="3" /><circle class="eye" cx="56" cy="72" r="3" />
-                <text class="cap" x="50" y="112">manager</text>
-                <rect class="node" x="128" y="35" width="96" height="30" rx="8" /><text x="176" y="54">decided</text>
-                <rect class="node" x="128" y="83" width="96" height="30" rx="8" /><text x="176" y="102">half done</text>
+              <svg viewBox="0 0 200 160" role="img" aria-label="The manager, in the API project's folder, joined to what was decided and what is half done.">
+                <rect class="lane n2" x="4" y="4" width="192" height="152" rx="12" />
+                <text class="cap" x="100" y="25">~/api</text>
+                <path class="edge e2" d="M72 90 C86 90 84 61 96 61" />
+                <path class="edge e2" d="M72 90 C86 90 84 117 96 117" />
+                <circle class="core c2" cx="50" cy="90" r="22" />
+                <circle class="eye" cx="43" cy="88" r="3.4" /><circle class="eye" cx="57" cy="88" r="3.4" />
+                <text class="cap" x="50" y="133">manager</text>
+                <rect class="node" x="96" y="44" width="92" height="34" rx="9" /><text x="142" y="66">decided</text>
+                <rect class="node" x="96" y="100" width="92" height="34" rx="9" /><text x="142" y="122">half done</text>
               </svg>
               <div>
                 <h3>The right agent already knows the project.</h3>
@@ -179,23 +177,21 @@
           <li>
             <span class="n" aria-hidden="true">3</span>
             <div class="graph card">
-              <svg viewBox="0 0 240 130" role="img" aria-label="The manager mails the change to the builder and the checks to the tester.">
-                <rect class="lane n2" x="6" y="6" width="228" height="118" rx="12" />
-                <text class="cap" x="120" y="23">manager</text>
-                <path class="edge e2" d="M104 50 C70 50 52 62 52 80" />
-                <path class="edge e2" d="M136 50 C170 50 188 62 188 80" />
-                <rect class="node ns" x="69" y="47" width="16" height="11" rx="2" /><path class="env" d="M69 47 L77 53 L85 47" />
-                <rect class="node ns" x="155" y="47" width="16" height="11" rx="2" /><path class="env" d="M155 47 L163 53 L171 47" />
-                <text class="cap" x="90" y="86">change</text>
-                <text class="cap" x="150" y="86">checks</text>
-                <circle class="core c2" cx="120" cy="48" r="16" />
-                <circle class="eye" cx="115" cy="46" r="2.6" /><circle class="eye" cx="125" cy="46" r="2.6" />
-                <circle class="core c2" cx="52" cy="94" r="14" />
-                <circle class="eye" cx="47.5" cy="92" r="2.4" /><circle class="eye" cx="56.5" cy="92" r="2.4" />
-                <circle class="core c2" cx="188" cy="94" r="14" />
-                <circle class="eye" cx="183.5" cy="92" r="2.4" /><circle class="eye" cx="192.5" cy="92" r="2.4" />
-                <text class="cap" x="52" y="120">builder</text>
-                <text class="cap" x="188" y="120">tester</text>
+              <svg viewBox="0 0 200 160" role="img" aria-label="The manager sends one envelope to the builder and one to the tester.">
+                <rect class="lane n2" x="4" y="4" width="192" height="152" rx="12" />
+                <path class="edge e2" d="M82 44 C52 44 46 70 46 94" />
+                <path class="edge e2" d="M118 44 C148 44 154 70 154 94" />
+                <rect class="node ns" x="43" y="53" width="20" height="14" rx="2" /><path class="env" d="M43 53 L53 61 L63 53" />
+                <rect class="node ns" x="137" y="53" width="20" height="14" rx="2" /><path class="env" d="M137 53 L147 61 L157 53" />
+                <circle class="core c2" cx="100" cy="44" r="18" />
+                <circle class="eye" cx="94.5" cy="42" r="3" /><circle class="eye" cx="105.5" cy="42" r="3" />
+                <text class="cap" x="100" y="82">manager</text>
+                <circle class="core c2" cx="46" cy="110" r="16" />
+                <circle class="eye" cx="41" cy="108" r="2.8" /><circle class="eye" cx="51" cy="108" r="2.8" />
+                <circle class="core c2" cx="154" cy="110" r="16" />
+                <circle class="eye" cx="149" cy="108" r="2.8" /><circle class="eye" cx="159" cy="108" r="2.8" />
+                <text class="cap" x="46" y="145">builder</text>
+                <text class="cap" x="154" y="145">tester</text>
               </svg>
               <div>
                 <h3>The work goes out as mail.</h3>
@@ -207,20 +203,20 @@
           <li>
             <span class="n" aria-hidden="true">4</span>
             <div class="graph card">
-              <svg viewBox="0 0 240 130" role="img" aria-label="The builder reaches into the site project's folder and is stopped at the wall, so it mails the site project's manager instead.">
-                <rect class="lane n2" x="6" y="6" width="110" height="118" rx="12" />
-                <rect class="lane n1" x="124" y="6" width="110" height="118" rx="12" />
-                <text class="cap" x="61" y="23">~/api</text>
-                <text class="cap" x="179" y="23">~/site</text>
-                <path class="edge e2" d="M52 74 V47 H146" />
-                <text class="cap" x="88" y="40">mail</text>
-                <path class="edge e2" d="M68 92 H118" />
-                <path class="stop" d="M124 78 V106" />
-                <circle class="core c2" cx="52" cy="92" r="16" />
-                <circle class="eye" cx="46.5" cy="90" r="2.8" /><circle class="eye" cx="57.5" cy="90" r="2.8" />
-                <text class="cap" x="52" y="120">builder</text>
-                <rect class="node" x="146" y="32" width="80" height="30" rx="8" /><text x="186" y="51">manager</text>
-                <rect class="node" x="146" y="77" width="80" height="30" rx="8" /><text x="186" y="96">config</text>
+              <svg viewBox="0 0 200 160" role="img" aria-label="The builder, in the API folder, reaches for the config in the site folder and is stopped at the wall; an envelope goes to the site's manager instead.">
+                <rect class="lane n2" x="4" y="4" width="92" height="152" rx="12" />
+                <rect class="lane n1" x="104" y="4" width="92" height="152" rx="12" />
+                <text class="cap" x="50" y="25">~/api</text>
+                <text class="cap" x="150" y="25">~/site</text>
+                <path class="edge e2" d="M46 90 V57 H112" />
+                <rect class="node ns" x="66" y="50" width="20" height="14" rx="2" /><path class="env" d="M66 50 L76 58 L86 50" />
+                <path class="edge e2" d="M64 109 H98" />
+                <path class="stop" d="M104 93 V125" />
+                <circle class="core c2" cx="46" cy="109" r="18" />
+                <circle class="eye" cx="40.5" cy="107" r="3" /><circle class="eye" cx="51.5" cy="107" r="3" />
+                <text class="cap" x="46" y="146">builder</text>
+                <rect class="node" x="112" y="40" width="76" height="34" rx="9" /><text x="150" y="62">manager</text>
+                <rect class="node" x="112" y="92" width="76" height="34" rx="9" /><text x="150" y="114">config</text>
               </svg>
               <div>
                 <h3>The wall holds.</h3>
@@ -232,19 +228,18 @@
           <li>
             <span class="n" aria-hidden="true">5</span>
             <div class="graph card">
-              <svg viewBox="0 0 240 130" role="img" aria-label="The builder's change and the tester's result join as one report, which the orchestrator checks.">
-                <path class="edge back" d="M40 30 C56 30 54 65 66 65" />
-                <path class="edge back" d="M40 84 C56 84 54 65 66 65" />
-                <path class="edge back" d="M124 65 H138" />
-                <circle class="core c2" cx="26" cy="30" r="14" />
-                <circle class="eye" cx="21.5" cy="28" r="2.4" /><circle class="eye" cx="30.5" cy="28" r="2.4" />
-                <text class="cap" x="26" y="58">builder</text>
-                <circle class="core c2" cx="26" cy="84" r="14" />
-                <circle class="eye" cx="21.5" cy="82" r="2.4" /><circle class="eye" cx="30.5" cy="82" r="2.4" />
-                <text class="cap" x="26" y="112">tester</text>
-                <rect class="node ns" x="66" y="50" width="58" height="30" rx="8" /><text x="95" y="69">report</text>
-                <rect class="node" x="138" y="50" width="96" height="30" rx="8" /><text x="186" y="69">orchestrator</text>
-                <text class="cap sun" x="186" y="100">checked first</text>
+              <svg viewBox="0 0 200 160" role="img" aria-label="The builder and the tester join into one report, which goes up to the orchestrator.">
+                <path class="edge back" d="M50 52 C72 52 76 84 96 84" />
+                <path class="edge back" d="M50 116 C72 116 76 84 96 84" />
+                <path class="edge back" d="M131 67 V46" />
+                <rect class="node" x="66" y="10" width="128" height="36" rx="9" /><text x="130" y="33">orchestrator</text>
+                <circle class="core c2" cx="34" cy="52" r="16" />
+                <circle class="eye" cx="29" cy="50" r="2.8" /><circle class="eye" cx="39" cy="50" r="2.8" />
+                <text class="cap" x="34" y="86">builder</text>
+                <circle class="core c2" cx="34" cy="116" r="16" />
+                <circle class="eye" cx="29" cy="114" r="2.8" /><circle class="eye" cx="39" cy="114" r="2.8" />
+                <text class="cap" x="34" y="150">tester</text>
+                <rect class="node ns" x="96" y="67" width="70" height="34" rx="9" /><text x="131" y="89">report</text>
               </svg>
               <div>
                 <h3>One report comes back.</h3>
