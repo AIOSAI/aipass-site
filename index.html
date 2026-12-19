@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png" />
   <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..800&display=swap" />
-  <link rel="stylesheet" href="css/index.css?v=20261219b" />
+  <link rel="stylesheet" href="css/index.css?v=20261219c" />
 </head>
 
 <body>
@@ -134,75 +134,127 @@
       </div>
     </section>
 
-    <section class="feat" aria-labelledby="f-who">
+    <section class="task" aria-labelledby="f-task">
       <div class="wrap">
-        <div>
-          <p class="kicker">Identity</p>
-          <h2 id="f-who">Every agent is somebody.</h2>
-          <p>An agent has a name, a memory and a mailbox. It opens a session knowing what was decided and what is half done.</p>
-        </div>
-        <figure class="graph">
-          <svg viewBox="0 0 360 200" role="img" aria-label="An agent named scout, joined to its identity, its memory and its mailbox">
-            <path class="edge e1" d="M96 100 C160 100 160 47 226 47" />
-            <path class="edge e1" d="M96 100 H226" />
-            <path class="edge e1" d="M96 100 C160 100 160 153 226 153" />
-            <circle class="core c1" cx="70" cy="100" r="27" />
-            <circle class="eye" cx="62" cy="98" r="3.4" /><circle class="eye" cx="78" cy="98" r="3.4" />
-            <text class="cap" x="70" y="150">scout</text>
-            <g transform="translate(226 30)"><rect class="node" width="124" height="34" rx="9" /><text x="62" y="22">identity</text></g>
-            <g transform="translate(226 83)"><rect class="node" width="124" height="34" rx="9" /><text x="62" y="22">memory</text></g>
-            <g transform="translate(226 136)"><rect class="node" width="124" height="34" rx="9" /><text x="62" y="22">mailbox</text></g>
-          </svg>
-        </figure>
-      </div>
-    </section>
-
-    <section class="feat flip" aria-labelledby="f-mail">
-      <div class="wrap">
-        <div>
-          <p class="kicker">Mail</p>
-          <h2 id="f-mail">Agents hand each other work.</h2>
-          <p>One sends a task as mail, the other does it and reports, and the first is woken with the result. Whole builds run that way.</p>
-        </div>
-        <figure class="graph">
-          <svg viewBox="0 0 360 200" role="img" aria-label="A task goes from the orchestrator to the manager to the builder as mail, and one report comes back">
-            <path class="edge e1" d="M65 64 V100 H125" />
-            <path class="edge e2" d="M180 117 V153 H240" />
-            <path class="edge back" d="M295 136 V47 H124" />
-            <text class="cap" x="52" y="92" text-anchor="end">task</text>
-            <text class="cap" x="168" y="145" text-anchor="end">task</text>
-            <text class="cap sun" x="212" y="38">one report</text>
-            <g transform="translate(10 30)"><rect class="node n1" width="110" height="34" rx="9" /><text x="55" y="22">orchestrator</text></g>
-            <g transform="translate(125 83)"><rect class="node n2" width="110" height="34" rx="9" /><text x="55" y="22">manager</text></g>
-            <g transform="translate(240 136)"><rect class="node n3" width="110" height="34" rx="9" /><text x="55" y="22">builder</text></g>
-          </svg>
-        </figure>
-      </div>
-    </section>
-
-    <section class="feat" aria-labelledby="f-lane">
-      <div class="wrap">
-        <div>
-          <p class="kicker">The wall</p>
-          <h2 id="f-lane">Each one stays in its lane.</h2>
-          <p>An agent's shell can reach the folders it was given and no others. The operating system keeps that wall, not a rule the agent is asked to follow.</p>
-        </div>
-        <figure class="graph">
-          <svg viewBox="0 0 360 200" role="img" aria-label="Three agents, each inside its own folder; one that reaches for its neighbour's folder is stopped at the wall">
-            <rect class="lane n1" x="10" y="16" width="106" height="150" rx="12" />
-            <rect class="lane n2" x="127" y="16" width="106" height="150" rx="12" />
-            <rect class="lane n3" x="244" y="16" width="106" height="150" rx="12" />
-            <text x="63" y="38">~/site</text>
-            <text x="180" y="38">~/canary-test</text>
-            <text x="297" y="38">~/docs</text>
-            <circle class="core c1" cx="63" cy="100" r="20" />
-            <circle class="core c2" cx="180" cy="100" r="20" />
-            <circle class="core c3" cx="297" cy="100" r="20" />
-            <path class="edge e2" d="M204 100 H240" />
-            <path class="stop" d="M244 84 V116" />
-            <text class="cap" x="180" y="188">kept by the operating system</text>
-          </svg>
-        </figure>
+        <h2 id="f-task">One task, start to finish</h2>
+        <ol class="journey">
+          <li>
+            <span class="n" aria-hidden="true">1</span>
+            <div class="graph card">
+              <svg viewBox="0 0 240 130" role="img" aria-label="You send one line to the orchestrator: add rate limiting to the API.">
+                <path class="edge back" d="M74 37 H128" />
+                <path class="edge back" d="M44 52 V78" />
+                <rect class="node ns" x="14" y="22" width="60" height="30" rx="8" /><text x="44" y="41">you</text>
+                <rect class="node" x="128" y="22" width="100" height="30" rx="8" /><text x="178" y="41">orchestrator</text>
+                <rect class="node ns" x="10" y="78" width="220" height="34" rx="9" /><text class="cap sun" x="120" y="99">“Add rate limiting to the API.”</text>
+              </svg>
+              <div>
+                <h3>You ask.</h3>
+                <p>You say one thing to the orchestrator: “Add rate limiting to the API.”</p>
+                <a class="pkg" href="packages.html#g-talk">aipass-terminal</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">2</span>
+            <div class="graph card">
+              <svg viewBox="0 0 240 130" role="img" aria-label="The API project's manager, joined to what was decided and what is half done.">
+                <rect class="lane n2" x="6" y="6" width="228" height="118" rx="12" />
+                <text class="cap" x="120" y="23">~/projects/api</text>
+                <path class="edge e2" d="M70 74 C100 74 100 50 128 50" />
+                <path class="edge e2" d="M70 74 C100 74 100 98 128 98" />
+                <circle class="core c2" cx="50" cy="74" r="20" />
+                <circle class="eye" cx="44" cy="72" r="3" /><circle class="eye" cx="56" cy="72" r="3" />
+                <text class="cap" x="50" y="112">manager</text>
+                <rect class="node" x="128" y="35" width="96" height="30" rx="8" /><text x="176" y="54">decided</text>
+                <rect class="node" x="128" y="83" width="96" height="30" rx="8" /><text x="176" y="102">half done</text>
+              </svg>
+              <div>
+                <h3>The right agent already knows the project.</h3>
+                <p>The API project's manager opens its session knowing what was decided and what is half done.</p>
+                <a class="pkg" href="packages.html#g-agent">aipass-memory</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">3</span>
+            <div class="graph card">
+              <svg viewBox="0 0 240 130" role="img" aria-label="The manager mails the change to the builder and the checks to the tester.">
+                <rect class="lane n2" x="6" y="6" width="228" height="118" rx="12" />
+                <text class="cap" x="120" y="23">manager</text>
+                <path class="edge e2" d="M104 50 C70 50 52 62 52 80" />
+                <path class="edge e2" d="M136 50 C170 50 188 62 188 80" />
+                <rect class="node ns" x="69" y="47" width="16" height="11" rx="2" /><path class="env" d="M69 47 L77 53 L85 47" />
+                <rect class="node ns" x="155" y="47" width="16" height="11" rx="2" /><path class="env" d="M155 47 L163 53 L171 47" />
+                <text class="cap" x="90" y="86">change</text>
+                <text class="cap" x="150" y="86">checks</text>
+                <circle class="core c2" cx="120" cy="48" r="16" />
+                <circle class="eye" cx="115" cy="46" r="2.6" /><circle class="eye" cx="125" cy="46" r="2.6" />
+                <circle class="core c2" cx="52" cy="94" r="14" />
+                <circle class="eye" cx="47.5" cy="92" r="2.4" /><circle class="eye" cx="56.5" cy="92" r="2.4" />
+                <circle class="core c2" cx="188" cy="94" r="14" />
+                <circle class="eye" cx="183.5" cy="92" r="2.4" /><circle class="eye" cx="192.5" cy="92" r="2.4" />
+                <text class="cap" x="52" y="120">builder</text>
+                <text class="cap" x="188" y="120">tester</text>
+              </svg>
+              <div>
+                <h3>The work goes out as mail.</h3>
+                <p>The manager mails the builder the change and the tester the checks. Each is woken with its task.</p>
+                <a class="pkg" href="packages.html#g-work">aipass-mail</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">4</span>
+            <div class="graph card">
+              <svg viewBox="0 0 240 130" role="img" aria-label="The builder reaches into the site project's folder and is stopped at the wall, so it mails the site project's manager instead.">
+                <rect class="lane n2" x="6" y="6" width="110" height="118" rx="12" />
+                <rect class="lane n1" x="124" y="6" width="110" height="118" rx="12" />
+                <text class="cap" x="61" y="23">~/api</text>
+                <text class="cap" x="179" y="23">~/site</text>
+                <path class="edge e2" d="M52 74 V47 H146" />
+                <text class="cap" x="88" y="40">mail</text>
+                <path class="edge e2" d="M68 92 H118" />
+                <path class="stop" d="M124 78 V106" />
+                <circle class="core c2" cx="52" cy="92" r="16" />
+                <circle class="eye" cx="46.5" cy="90" r="2.8" /><circle class="eye" cx="57.5" cy="90" r="2.8" />
+                <text class="cap" x="52" y="120">builder</text>
+                <rect class="node" x="146" y="32" width="80" height="30" rx="8" /><text x="186" y="51">manager</text>
+                <rect class="node" x="146" y="77" width="80" height="30" rx="8" /><text x="186" y="96">config</text>
+              </svg>
+              <div>
+                <h3>The wall holds.</h3>
+                <p>The builder reaches for a config file in the site project next door. The operating system refuses, so it mails that project's manager instead.</p>
+                <a class="pkg" href="packages.html#g-lane">aipass-permissions</a>
+              </div>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">5</span>
+            <div class="graph card">
+              <svg viewBox="0 0 240 130" role="img" aria-label="The builder's change and the tester's result join as one report, which the orchestrator checks.">
+                <path class="edge back" d="M40 30 C56 30 54 65 66 65" />
+                <path class="edge back" d="M40 84 C56 84 54 65 66 65" />
+                <path class="edge back" d="M124 65 H138" />
+                <circle class="core c2" cx="26" cy="30" r="14" />
+                <circle class="eye" cx="21.5" cy="28" r="2.4" /><circle class="eye" cx="30.5" cy="28" r="2.4" />
+                <text class="cap" x="26" y="58">builder</text>
+                <circle class="core c2" cx="26" cy="84" r="14" />
+                <circle class="eye" cx="21.5" cy="82" r="2.4" /><circle class="eye" cx="30.5" cy="82" r="2.4" />
+                <text class="cap" x="26" y="112">tester</text>
+                <rect class="node ns" x="66" y="50" width="58" height="30" rx="8" /><text x="95" y="69">report</text>
+                <rect class="node" x="138" y="50" width="96" height="30" rx="8" /><text x="186" y="69">orchestrator</text>
+                <text class="cap sun" x="186" y="100">checked first</text>
+              </svg>
+              <div>
+                <h3>One report comes back.</h3>
+                <p>The builder's change and the tester's result go up as one report. The orchestrator checks it before you see it.</p>
+                <a class="pkg" href="packages.html#g-agent">aipass-agent</a>
+              </div>
+            </div>
+          </li>
+        </ol>
+        <p class="note">An illustration of the path a task takes. The exchange at the top of this page is a real one.</p>
       </div>
     </section>
 
